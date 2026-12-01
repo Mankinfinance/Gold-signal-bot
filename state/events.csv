@@ -13,3 +13,6 @@ Backtest, last 2 years (fixed strategy): 7 trades, win 57%, PF 7.36, total 11.04
 2026-11-28 11:54,GOLD BOT weekly research,"Signals OFF: fixed demo strategy: Plus500 alerts off until the demo proves it
 Champion: 1d donchian_breakout
 Backtest, last 2 years (fixed strategy): 7 trades, win 71%, PF 8.14, total 11.58R, max DD 1.03R"
+2026-12-01 17:04,Gold setup: SELL zone reached,"Gold 3,612.89 is at the sell zone 3,616.
+Entry 3,614 after a rejection candle, stop 3,629, targets 3,588 / 3,575.
+Size 4.95 oz (AU$7 per $1), risk ~AU$112."
