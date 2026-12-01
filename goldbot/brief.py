@@ -129,7 +129,9 @@ def setups(price, sup, res, a, st, audusd, acct_aud, risk_pct):
         entry = zone - beyond * 0.1 * a
         stop = zone + beyond * pad
         risk = abs(entry - stop)
-        tgts = [t[0] for t in nxt[:2]]
+        # aim past nearby clutter: first targets worth at least 1.5x the risk
+        far = [t[0] for t in nxt if abs(t[0] - entry) >= 1.5 * risk]
+        tgts = (far or [t[0] for t in nxt[-1:]])[:2]
         if not tgts:
             continue
         rr = abs(tgts[0] - entry) / risk
@@ -144,7 +146,7 @@ def setups(price, sup, res, a, st, audusd, acct_aud, risk_pct):
                         rr=round(rr, 1), oz=oz, risk_aud=risk_aud,
                         aud_per_usd=round(oz / audusd), with_trend=with_trend,
                         half=mult < 1, status=status, touches=lvl[0][1],
-                        ok=rr >= 1.2 and oz > 0))
+                        ok=rr >= 1.5 and oz > 0))
     return out
 
 
