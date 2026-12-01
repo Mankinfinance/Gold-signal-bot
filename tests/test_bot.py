@@ -183,3 +183,35 @@ def test_long_only_never_shorts():
     assert not se.any()
     t, _, _ = engine.run(df, [le, se, lx, sx], 2.0, 0, True, COSTS)
     assert (t.direction == 1).all()
+
+
+def test_brief_levels_and_setups():
+    from goldbot import brief
+    h1 = synth(n=24 * 30, seed=3)
+    h1["complete"] = True
+    d = h1.resample("1D").agg({"open": "first", "high": "max", "low": "min", "close": "last"}).dropna()
+    d["complete"] = True
+    price = float(h1.close.iloc[-1])
+    sup, res, a = brief.key_levels(h1, h1, d, price)
+    assert sup and res and a > 0
+    assert all(p < price for p, _ in sup) and all(p > price for p, _ in res)
+    assert [p for p, _ in sup] == sorted([p for p, _ in sup], reverse=True)
+    st, lt, _ = brief.trend(h1, d)
+    ss = brief.setups(price, sup, res, a, st, 0.66, 5000, 2.0)
+    for s in ss:
+        if s["side"] == "BUY":
+            assert s["stop"] < s["entry"] < price + 0.3 * a
+            assert all(t > s["entry"] for t in s["targets"])
+        else:
+            assert s["stop"] > s["entry"]
+            assert all(t < s["entry"] for t in s["targets"])
+        assert s["risk_aud"] <= 5000 * 0.02 + 1
+    text = brief.render(h1.index[-1], price, st, lt, 3000.0, sup, res, a, ss, 5000, 2.0)
+    assert "Gold brief" in text and "Support" in text
+
+
+def test_brief_size_rounds_to_units():
+    from goldbot import brief
+    oz, risk = brief.size(20.0, 3600, 0.66, 5758, 2.0)
+    assert abs(oz / 0.15 - round(oz / 0.15)) < 1e-9
+    assert risk <= 5758 * 0.02 + 1
