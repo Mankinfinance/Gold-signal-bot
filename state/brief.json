@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-03T10:04:06.661295+00:00",
-  "price": 3715.44,
+  "time": "2026-12-03T10:41:32.848550+00:00",
+  "price": 3727.085,
   "trend": "up",
   "daily": "down",
   "atr": 21.84,
@@ -44,11 +44,11 @@
       ],
       "rr": 3.0,
       "oz": 3.45,
-      "risk_aud": 79,
+      "risk_aud": 80,
       "aud_per_usd": 5,
       "with_trend": true,
       "half": false,
-      "status": "near",
+      "status": "waiting",
       "touches": 2,
       "ok": true
     },
