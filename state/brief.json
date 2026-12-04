@@ -1,15 +1,15 @@
 {
-  "time": "2026-12-04T14:04:32.113592+00:00",
-  "price": 3711.135,
+  "time": "2026-12-04T15:04:08.106338+00:00",
+  "price": 3722.065,
   "trend": "up",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 23.73,
+  "atr": 24.12,
   "momentum": "up",
-  "move_2h": 52.34,
-  "news": "NEWS RISK: US jobs report at Fri 13:30 UTC. No new trades and be flat before it; gold can jump $40 and stops can slip.",
+  "move_2h": 76.23,
+  "news": null,
   "support": [
     [
       3702.245,
@@ -42,20 +42,20 @@
     {
       "side": "BUY",
       "zone": 3702.24,
-      "entry": 3704.62,
-      "stop": 3688.0,
+      "entry": 3704.66,
+      "stop": 3687.77,
       "targets": [
         3753.03,
         3778.11
       ],
       "rr": 2.9,
       "oz": 4.35,
-      "risk_aud": 110,
+      "risk_aud": 112,
       "aud_per_usd": 7,
       "with_trend": true,
       "half": false,
       "knife": false,
-      "confirmed": true,
+      "confirmed": false,
       "status": "near",
       "touches": 2,
       "ok": true
@@ -63,15 +63,15 @@
     {
       "side": "SELL",
       "zone": 3753.03,
-      "entry": 3750.65,
-      "stop": 3767.27,
+      "entry": 3750.61,
+      "stop": 3767.5,
       "targets": [
         3702.24,
         3672.21
       ],
       "rr": 2.9,
       "oz": 2.1,
-      "risk_aud": 53,
+      "risk_aud": 54,
       "aud_per_usd": 3,
       "with_trend": false,
       "half": true,
