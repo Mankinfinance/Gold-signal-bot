@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-04T15:04:08.106338+00:00",
-  "price": 3722.065,
+  "time": "2026-12-04T15:50:09.851988+00:00",
+  "price": 3737.7,
   "trend": "up",
   "daily": "down",
   "paper": {
     "open": []
   },
   "atr": 24.12,
-  "momentum": "up",
-  "move_2h": 76.23,
+  "momentum": null,
+  "move_2h": 20.49,
   "news": null,
   "support": [
     [
@@ -50,13 +50,13 @@
       ],
       "rr": 2.9,
       "oz": 4.35,
-      "risk_aud": 112,
+      "risk_aud": 111,
       "aud_per_usd": 7,
       "with_trend": true,
       "half": false,
       "knife": false,
       "confirmed": false,
-      "status": "near",
+      "status": "waiting",
       "touches": 2,
       "ok": true
     },
@@ -75,15 +75,14 @@
       "aud_per_usd": 3,
       "with_trend": false,
       "half": true,
-      "knife": true,
+      "knife": false,
       "confirmed": false,
-      "status": "waiting",
+      "status": "near",
       "touches": 3,
       "ok": true
     }
   ],
   "alerted": {
-    "SELL@3640": "2026-12-04T07:04:14.080962+00:00",
     "BUY@3635": "2026-12-04T09:04:18.280457+00:00",
     "SELL@3645": "2026-12-04T09:04:18.280457+00:00"
   }
