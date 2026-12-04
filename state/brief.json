@@ -1,12 +1,12 @@
 {
-  "time": "2026-12-04T06:04:08.945686+00:00",
-  "price": 3648.24,
+  "time": "2026-12-04T06:46:43.837033+00:00",
+  "price": 3649.655,
   "trend": "mixed",
   "daily": "down",
   "atr": 22.7,
   "support": [
     [
-      3642.5214285714287,
+      3642.222142857143,
       7
     ],
     [
@@ -35,20 +35,20 @@
   "setups": [
     {
       "side": "BUY",
-      "zone": 3642.52,
-      "entry": 3644.79,
-      "stop": 3628.9,
+      "zone": 3642.22,
+      "entry": 3644.49,
+      "stop": 3628.6,
       "targets": [
         3674.09,
         3702.24
       ],
-      "rr": 1.8,
+      "rr": 1.9,
       "oz": 4.5,
-      "risk_aud": 109,
+      "risk_aud": 108,
       "aud_per_usd": 7,
       "with_trend": false,
       "half": false,
-      "status": "LIVE NOW",
+      "status": "near",
       "touches": 7,
       "ok": true
     },
@@ -58,12 +58,12 @@
       "entry": 3671.82,
       "stop": 3687.71,
       "targets": [
-        3642.52,
+        3642.22,
         3614.99
       ],
-      "rr": 1.8,
+      "rr": 1.9,
       "oz": 4.5,
-      "risk_aud": 109,
+      "risk_aud": 108,
       "aud_per_usd": 7,
       "with_trend": false,
       "half": false,
