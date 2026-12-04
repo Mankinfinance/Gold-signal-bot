@@ -1,16 +1,20 @@
 {
-  "time": "2026-12-04T16:04:08.037034+00:00",
-  "price": 3742.625,
+  "time": "2026-12-04T17:04:02.931279+00:00",
+  "price": 3768.02,
   "trend": "up",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 24.5,
-  "momentum": null,
-  "move_2h": 24.6,
+  "atr": 25.4,
+  "momentum": "up",
+  "move_2h": 41.15,
   "news": null,
   "support": [
+    [
+      3752.27,
+      2
+    ],
     [
       3702.245,
       2
@@ -18,66 +22,62 @@
     [
       3672.206666666667,
       6
-    ],
-    [
-      3639.3762500000003,
-      8
     ]
   ],
   "resistance": [
     [
-      3753.0266666666666,
+      3775.3133333333335,
       3
     ],
     [
-      3778.105,
-      2
+      3800.0,
+      1
     ],
     [
-      3800.0,
+      3850.0,
       1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3702.24,
-      "entry": 3704.7,
-      "stop": 3687.54,
+      "zone": 3752.27,
+      "entry": 3754.81,
+      "stop": 3737.03,
       "targets": [
-        3753.03,
-        3778.11
+        3800.0,
+        3850.0
       ],
-      "rr": 2.8,
-      "oz": 4.2,
+      "rr": 2.5,
+      "oz": 4.05,
       "risk_aud": 109,
       "aud_per_usd": 6,
       "with_trend": true,
       "half": false,
       "knife": false,
-      "confirmed": false,
-      "status": "waiting",
+      "confirmed": true,
+      "status": "near",
       "touches": 2,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3753.03,
-      "entry": 3750.58,
-      "stop": 3767.73,
+      "zone": 3775.31,
+      "entry": 3772.77,
+      "stop": 3790.55,
       "targets": [
         3702.24,
         3672.21
       ],
-      "rr": 2.8,
-      "oz": 2.1,
-      "risk_aud": 55,
+      "rr": 4.0,
+      "oz": 1.95,
+      "risk_aud": 53,
       "aud_per_usd": 3,
       "with_trend": false,
       "half": true,
-      "knife": false,
+      "knife": true,
       "confirmed": false,
-      "status": "near",
+      "status": "at level, NO TRADE (tight range, wait for a break)",
       "touches": 3,
       "ok": true
     }
