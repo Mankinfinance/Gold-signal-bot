@@ -1,24 +1,28 @@
 {
-  "time": "2026-12-04T03:03:50.752387+00:00",
-  "price": 3699.315,
+  "time": "2026-12-04T04:04:05.320406+00:00",
+  "price": 3689.805,
   "trend": "up",
   "daily": "down",
-  "atr": 22.79,
+  "atr": 22.27,
   "support": [
     [
-      3674.09,
-      7
+      3682.0149999999994,
+      5
+    ],
+    [
+      3665.5866666666666,
+      3
     ],
     [
       3642.2616666666668,
       6
-    ],
-    [
-      3614.985,
-      3
     ]
   ],
   "resistance": [
+    [
+      3702.245,
+      2
+    ],
     [
       3752.27,
       2
@@ -26,48 +30,44 @@
     [
       3778.105,
       2
-    ],
-    [
-      3800.0,
-      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3674.09,
-      "entry": 3676.37,
-      "stop": 3660.42,
+      "zone": 3682.01,
+      "entry": 3684.24,
+      "stop": 3668.66,
       "targets": [
         3752.27,
         3778.11
       ],
-      "rr": 4.8,
-      "oz": 4.5,
-      "risk_aud": 109,
+      "rr": 4.4,
+      "oz": 4.65,
+      "risk_aud": 110,
       "aud_per_usd": 7,
       "with_trend": true,
       "half": false,
-      "status": "waiting",
-      "touches": 7,
+      "status": "near",
+      "touches": 5,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3752.27,
-      "entry": 3749.99,
-      "stop": 3765.94,
+      "zone": 3702.24,
+      "entry": 3700.02,
+      "stop": 3715.6,
       "targets": [
-        3674.09,
+        3665.59,
         3642.26
       ],
-      "rr": 4.8,
+      "rr": 2.2,
       "oz": 2.25,
-      "risk_aud": 54,
+      "risk_aud": 53,
       "aud_per_usd": 3,
       "with_trend": false,
       "half": true,
-      "status": "waiting",
+      "status": "near",
       "touches": 2,
       "ok": true
     }
