@@ -215,3 +215,73 @@ def test_brief_size_rounds_to_units():
     oz, risk = brief.size(20.0, 3600, 0.66, 5758, 2.0)
     assert abs(oz / 0.15 - round(oz / 0.15)) < 1e-9
     assert risk <= 5758 * 0.02 + 1
+
+
+def _m15(rows, end="2026-12-04 05:00"):
+    idx = pd.date_range(end=end, periods=len(rows), freq="15min", tz="UTC")
+    return pd.DataFrame(rows, columns=["open", "high", "low", "close"], index=idx)
+
+
+def test_brief_needs_rejection_candle_and_respects_fast_falls():
+    from goldbot import brief
+    a = 20.0
+    # eight red bars straight through 3,702: at the level, but nothing confirmed
+    fall = _m15([(3750 - 6 * i, 3751 - 6 * i, 3743 - 6 * i, 3744 - 6 * i) for i in range(9)])
+    mom, move = brief.momentum(fall, a)
+    assert mom == "down" and move < -30
+    assert not brief.rejection(fall, 3702.0, "BUY", a)
+    sup, res = [(3702.0, 2), (3680.0, 2)], [(3752.0, 2), (3778.0, 2)]
+    s = brief.setups(3703.0, sup, res, a, "mixed", 0.66, 5591, 2.0, fall, mom)[0]
+    assert s["side"] == "BUY" and s["status"] != "LIVE NOW" and "NOT CONFIRMED" in s["status"]
+    assert s["knife"] and s["half"]                      # buying a fast fall is half size
+    full = brief.setups(3703.0, sup, res, a, "mixed", 0.66, 5591, 2.0, fall, None)[0]
+    assert s["oz"] < full["oz"]
+
+    # same fall, then a bar that dips to the level and closes green near its high
+    bounce = pd.concat([fall, _m15([(3701, 3709, 3699, 3708)], end="2026-12-04 05:15")])
+    assert brief.rejection(bounce, 3702.0, "BUY", a)
+    s2 = brief.setups(3706.0, sup, res, a, "mixed", 0.66, 5591, 2.0, bounce, "down")[0]
+    assert s2["status"] == "LIVE NOW"
+    # ... but not if the next bar undercuts that low
+    failed = pd.concat([bounce, _m15([(3708, 3708, 3695, 3696)], end="2026-12-04 05:30")])
+    assert not brief.rejection(failed, 3702.0, "BUY", a)
+
+    # mirror: a red rejection at resistance confirms a sell
+    top = _m15([(3770, 3777, 3769, 3775), (3775, 3779, 3768, 3769)])
+    assert brief.rejection(top, 3778.0, "SELL", a) and not brief.rejection(top, 3778.0, "BUY", a)
+
+
+def test_brief_blocks_tight_ranges_and_news():
+    from datetime import datetime, timezone
+    from goldbot import brief
+    a = 21.0
+    ok = _m15([(3637, 3642, 3634, 3641)] * 3)
+    sup, res = [(3636.0, 4), (3618.0, 2)], [(3647.0, 3), (3666.0, 3), (3680.0, 3)]
+    ss = brief.setups(3638.0, sup, res, a, "mixed", 0.66, 5591, 2.0, ok, None)
+    assert all(s["status"] != "LIVE NOW" for s in ss) and "tight range" in ss[0]["status"]
+    wide = [(3700.0, 3), (3720.0, 3)]
+    assert brief.setups(3638.0, sup, wide, a, "mixed", 0.66, 5591, 2.0, ok, None)[0]["status"] == "LIVE NOW"
+    assert "news" in brief.setups(3638.0, sup, wide, a, "mixed", 0.66, 5591, 2.0, ok, None, True)[0]["status"]
+
+    utc = timezone.utc
+    # first Friday of Dec 2026 is the 4th; 08:30 New York = 13:30 UTC in winter
+    blocked, line = brief.news_risk(datetime(2026, 12, 4, 11, 0, tzinfo=utc))
+    assert blocked and "US jobs report" in line and "13:30" in line
+    blocked, line = brief.news_risk(datetime(2026, 12, 4, 2, 0, tzinfo=utc))
+    assert not blocked and "Heads up" in line
+    assert brief.news_risk(datetime(2026, 12, 4, 15, 0, tzinfo=utc)) == (False, None)
+    # summer time: 08:30 New York = 12:30 UTC
+    assert "12:30" in brief.news_risk(datetime(2026, 7, 3, 11, 0, tzinfo=utc))[1]
+    ev = [{"time": "2026-12-09T19:00:00Z", "name": "US Fed rate decision"}]
+    assert brief.news_risk(datetime(2026, 12, 9, 17, 0, tzinfo=utc), ev)[0]
+
+
+def test_brief_trend_turns_mixed_when_price_loses_fast_average():
+    from goldbot import brief
+    idx = pd.date_range("2026-11-20", periods=200, freq="h", tz="UTC")
+    up = np.linspace(3500, 3750, 190)
+    c = np.concatenate([up, up[-1] - np.arange(1, 11) * 3.0])      # 10 hours sliding lower
+    h1 = pd.DataFrame({"open": c, "high": c + 3, "low": c - 3, "close": c}, index=idx)
+    d = pd.DataFrame({"close": np.linspace(3400, 3700, 60)})
+    assert brief.trend(h1.iloc[:190], d)[0] == "up"
+    assert brief.trend(h1, d)[0] == "mixed"

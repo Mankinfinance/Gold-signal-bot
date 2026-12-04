@@ -12,7 +12,9 @@ or two of Plus500's gold price.
 import json
 import math
 import os
-from datetime import datetime, timezone
+import time
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -28,10 +30,19 @@ MD, JS = STATE / "brief.md", STATE / "brief.json"
 
 # ---------- data ----------
 
-def _candles(tok, env, inst, gran, count):
-    r = requests.get(f"{HOSTS[env]}/v3/instruments/{inst}/candles", timeout=30,
-                     headers={"Authorization": f"Bearer {tok}"},
-                     params={"granularity": gran, "price": "M", "count": count})
+def _candles(tok, env, inst, gran, count, tries=4):
+    for i in range(tries):                            # OANDA practice throws the odd 504
+        try:
+            r = requests.get(f"{HOSTS[env]}/v3/instruments/{inst}/candles", timeout=30,
+                             headers={"Authorization": f"Bearer {tok}"},
+                             params={"granularity": gran, "price": "M", "count": count})
+            if r.status_code < 500:
+                break
+        except requests.RequestException:
+            if i == tries - 1:
+                raise
+        if i < tries - 1:
+            time.sleep(3 * (i + 1))
     r.raise_for_status()
     rows = [(c["time"], *(float(c["mid"][k]) for k in "ohlc"), c["complete"])
             for c in r.json()["candles"]]
@@ -99,15 +110,81 @@ def trend(h1, d):
     c = h1.close
     e20, e50 = float(ema(c, 20).iloc[-1]), float(ema(c, 50).iloc[-1])
     px = float(c.iloc[-1])
-    if e20 > e50 and px > e50:
+    # price must also sit on the right side of the fast average, so a sharp
+    # reversal reads "mixed" within a few hours instead of staying "up" all day
+    if e20 > e50 and px > e20:
         st = "up"
-    elif e20 < e50 and px < e50:
+    elif e20 < e50 and px < e20:
         st = "down"
     else:
         st = "mixed"
     de = float(ema(d.close, 20).iloc[-1])
     lt = "up" if float(d.close.iloc[-1]) > de else "down"
     return st, lt, de
+
+
+def momentum(m15, a, bars=8, fast=1.5):
+    """Net move over the last 2 hours of closed 15m bars, in $ and as a label.
+    A move of 1.5 hourly ATRs or more with no real pause is a fast market."""
+    c = m15.close.iloc[-(bars + 1):]
+    if len(c) < 2 or not a:
+        return None, 0.0
+    move = float(c.iloc[-1] - c.iloc[0])
+    return ("down" if move <= -fast * a else "up" if move >= fast * a else None), move
+
+
+def rejection(m15, zone, side, a, look=3):
+    """True when one of the last closed 15m bars tested the zone and was pushed
+    back: for a buy, a low at the zone, a green close in the top half of the
+    bar, back above the zone, and the bar after it (if any) has not undercut it."""
+    b = m15.iloc[-look:]
+    tol = 0.3 * a
+    for i in range(len(b)):
+        o, h, l, c = (float(b[k].iloc[i]) for k in ("open", "high", "low", "close"))
+        rng = h - l
+        if rng <= 0:
+            continue
+        later = b.iloc[i + 1:]
+        if side == "BUY":
+            if (l <= zone + tol and c > o and c >= l + 0.5 * rng and c > zone - tol
+                    and (later.empty or float(later.low.min()) >= l)):
+                return True
+        else:
+            if (h >= zone - tol and c < o and c <= h - 0.5 * rng and c < zone + tol
+                    and (later.empty or float(later.high.max()) <= h)):
+                return True
+    return False
+
+
+def first_friday_jobs(now):
+    """US jobs report: 08:30 New York on the first Friday of the month."""
+    ny = ZoneInfo("America/New_York")
+    out = []
+    for add in (0, 1):
+        y, m = now.year + (now.month + add - 1) // 12, (now.month + add - 1) % 12 + 1
+        d = datetime(y, m, 1, 8, 30, tzinfo=ny)
+        d += timedelta(days=(4 - d.weekday()) % 7)
+        out.append((d.astimezone(timezone.utc), "US jobs report"))
+    return out
+
+
+def news_risk(now, extra=(), before_h=3.0, after_h=0.75, heads_up_h=24.0):
+    """Returns (blocked, line). Blocked from 3h before to 45m after a big release."""
+    ev = first_friday_jobs(now)
+    for e in extra:
+        try:
+            t = datetime.fromisoformat(str(e["time"]).replace("Z", "+00:00"))
+            ev.append((t if t.tzinfo else t.replace(tzinfo=timezone.utc), e.get("name", "news")))
+        except Exception:
+            continue
+    for t, name in sorted(ev):
+        h = (t - now).total_seconds() / 3600
+        if -after_h <= h <= before_h:
+            return True, (f"NEWS RISK: {name} at {t:%a %H:%M} UTC. No new trades and be flat "
+                          "before it; gold can jump $40 and stops can slip.")
+        if before_h < h <= heads_up_h:
+            return False, f"Heads up: {name} at {t:%a %H:%M} UTC. Be flat before it."
+    return False, None
 
 
 def size(stop_usd, price, audusd, acct_aud, risk_pct, unit=0.15, margin_pct=5.0, max_margin=30):
@@ -118,10 +195,16 @@ def size(stop_usd, price, audusd, acct_aud, risk_pct, unit=0.15, margin_pct=5.0,
     return round(oz, 2), round(oz * stop_usd / audusd)
 
 
-def setups(price, sup, res, a, st, audusd, acct_aud, risk_pct):
-    """One buy-the-dip and one sell-the-rally idea at the nearest levels."""
+def setups(price, sup, res, a, st, audusd, acct_aud, risk_pct, m15=None, mom=None, blocked=False):
+    """One buy-the-dip and one sell-the-rally idea at the nearest levels.
+
+    A setup is only LIVE NOW when price is at the level AND a 15m rejection
+    candle has printed there. Touching a level is "at level", not a signal.
+    Buying into a fast fall (or selling into a fast rise) is cut to half size.
+    A range narrower than one hourly ATR, or a big news release, blocks LIVE."""
     out = []
     pad = max(0.6 * a, 6.0)
+    tight = bool(sup and res and res[0][0] - sup[0][0] < 1.0 * a)
     for side, lvl, beyond, nxt in (("BUY", sup, -1, res), ("SELL", res, 1, sup)):
         if not lvl:
             continue
@@ -136,29 +219,56 @@ def setups(price, sup, res, a, st, audusd, acct_aud, risk_pct):
             continue
         rr = abs(tgts[0] - entry) / risk
         with_trend = (side == "BUY" and st == "up") or (side == "SELL" and st == "down")
-        mult = 1.0 if with_trend or st == "mixed" else 0.5
+        knife = (side == "BUY" and mom == "down") or (side == "SELL" and mom == "up")
+        mult = 1.0 if (with_trend or st == "mixed") and not knife else 0.5
         oz, risk_aud = size(risk, price, audusd, acct_aud, risk_pct * mult)
         dist = abs(price - zone)
-        status = ("LIVE NOW" if dist <= 0.3 * a else
-                  "near" if dist <= 1.0 * a else "waiting")
+        confirmed = m15 is not None and rejection(m15, zone, side, a)
+        if dist > 1.0 * a:
+            status = "waiting"
+        elif dist > 0.3 * a:
+            status = "near"
+        elif blocked:
+            status = "at level, NO TRADE (news)"
+        elif tight:
+            status = "at level, NO TRADE (tight range, wait for a break)"
+        elif confirmed:
+            status = "LIVE NOW"
+        elif knife:
+            status = ("at level, NOT CONFIRMED (falling fast, wait for a rejection candle)"
+                      if side == "BUY" else
+                      "at level, NOT CONFIRMED (rising fast, wait for a rejection candle)")
+        else:
+            status = "at level, NOT CONFIRMED (wait for a rejection candle)"
         out.append(dict(side=side, zone=round(zone, 2), entry=round(entry, 2),
                         stop=round(stop, 2), targets=[round(t, 2) for t in tgts],
                         rr=round(rr, 1), oz=oz, risk_aud=risk_aud,
                         aud_per_usd=round(oz / audusd), with_trend=with_trend,
-                        half=mult < 1, status=status, touches=lvl[0][1],
+                        half=mult < 1, knife=knife, confirmed=confirmed,
+                        status=status, touches=lvl[0][1],
                         ok=rr >= 1.5 and oz > 0))
     return out
 
 
-def render(now, price, st, lt, de, sup, res, a, ss, acct_aud, risk_pct):
+def render(now, price, st, lt, de, sup, res, a, ss, acct_aud, risk_pct, mom=None, move=0.0, news=None):
     f = lambda x: f"{x:,.0f}"
     lines = [f"**Gold brief {now:%a %d %b %H:%M} UTC**",
              f"Price {price:,.2f} | short-term trend {st.upper()} | daily trend {lt} "
              f"(20-day avg {f(de)}) | typical hourly move ${a:.0f}",
              "Resistance: " + (", ".join(f(p) + ("*" if n > 1 else "") for p, n in res) or "none close"),
              "Support: " + (", ".join(f(p) + ("*" if n > 1 else "") for p, n in sup) or "none close")]
+    if mom:
+        lines.append(f"Momentum: {'FALLING' if mom == 'down' else 'RISING'} FAST "
+                     f"(${abs(move):.0f} in 2h). Do not {'buy' if mom == 'down' else 'sell'} "
+                     "a level just because price touched it.")
+    if news:
+        lines.append(news)
+    if sup and res and res[0][0] - sup[0][0] < 1.0 * a:
+        lines.append(f"Tight range {f(sup[0][0])} to {f(res[0][0])}: no edge inside it, wait for a break.")
     for s in ss:
-        tag = "with trend" if s["with_trend"] else ("counter-trend, half size" if s["half"] else "range")
+        tag = ("against a fast move, half size" if s.get("knife") else
+               "with trend" if s["with_trend"] else
+               "counter-trend, half size" if s["half"] else "range")
         if not s["ok"]:
             lines.append(f"- {s['side']} near {f(s['zone'])}: skip, reward too small (R:R {s['rr']})")
             continue
@@ -167,7 +277,8 @@ def render(now, price, st, lt, de, sup, res, a, ss, acct_aud, risk_pct):
             f"targets {' / '.join(f(t) for t in s['targets'])} (R:R {s['rr']}), "
             f"{s['oz']} oz = AU${s['aud_per_usd']}/$1, risk ~AU${s['risk_aud']}")
     lines.append(f"Sizing: {risk_pct}% of AU${acct_aud:,.0f}. * = level tested more than once. "
-                 "Only take a setup when price reaches its entry and shows a rejection candle.")
+                 "LIVE NOW means price is at the level and a 15m rejection candle has closed there. "
+                 "Stop goes on at entry. One loss ends the day.")
     return "\n".join(lines)
 
 
@@ -190,8 +301,11 @@ def main():
     h1c = h1[h1.complete]
     sup, res, a = key_levels(m15, h1c, d, price)
     st, lt, de = trend(h1c, d[d.complete])
-    ss = setups(price, sup, res, a, st, audusd, acct, risk_pct)
-    MD.write_text(render(now, price, st, lt, de, sup, res, a, ss, acct, risk_pct))
+    m15c = m15[m15.complete]
+    mom, move = momentum(m15c, a)
+    blocked, news = news_risk(now, b.get("events", []))
+    ss = setups(price, sup, res, a, st, audusd, acct, risk_pct, m15c, mom, blocked)
+    MD.write_text(render(now, price, st, lt, de, sup, res, a, ss, acct, risk_pct, mom, move, news))
     print(MD.read_text())
 
     prev = json.loads(JS.read_text()) if JS.exists() else {}
@@ -203,16 +317,17 @@ def main():
         if s["status"] == "LIVE NOW" and s["ok"] and key not in alerted:
             from .notify import send
             body = (f"Gold {price:,.2f} is at the {s['side'].lower()} zone {s['zone']:,.0f}.\n"
-                    f"Entry {s['entry']:,.0f} after a rejection candle, stop {s['stop']:,.0f}, "
+                    f"A 15m rejection candle has closed there. Entry {s['entry']:,.0f}, stop {s['stop']:,.0f}, "
                     f"targets {' / '.join(f'{t:,.0f}' for t in s['targets'])}.\n"
                     f"Size {s['oz']} oz (AU${s['aud_per_usd']} per $1), risk ~AU${s['risk_aud']}.")
             try:
-                send(f"Gold setup: {s['side']} zone reached", body, "high", "bell")
+                send(f"Gold setup: {s['side']} confirmed", body, "high", "bell")
             except Exception as e:
                 print("alert failed:", e)
             alerted[key] = now.isoformat()
     JS.write_text(json.dumps(dict(time=now.isoformat(), price=price, trend=st, daily=lt,
-                                  atr=round(a, 2), support=sup, resistance=res,
+                                  atr=round(a, 2), momentum=mom, move_2h=round(move, 2),
+                                  news=news, support=sup, resistance=res,
                                   setups=ss, alerted=alerted), indent=2, default=float))
 
 

@@ -54,6 +54,9 @@
   "brief": {
     "account_aud": 5591,
     "risk_pct": 2.0,
-    "oanda_environment": "practice"
+    "oanda_environment": "practice",
+    "events": [
+      {"time": "2026-12-09T19:00:00Z", "name": "US Fed rate decision"}
+    ]
   }
 }
