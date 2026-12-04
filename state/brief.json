@@ -1,83 +1,83 @@
 {
-  "time": "2026-12-04T13:04:30.095551+00:00",
-  "price": 3640.985,
+  "time": "2026-12-04T13:58:44.158600+00:00",
+  "price": 3709.76,
   "trend": "down",
   "daily": "down",
   "paper": {
     "open": []
   },
   "atr": 19.09,
-  "momentum": null,
-  "move_2h": 3.12,
+  "momentum": "up",
+  "move_2h": 53.61,
   "news": "NEWS RISK: US jobs report at Fri 13:30 UTC. No new trades and be flat before it; gold can jump $40 and stops can slip.",
   "support": [
     [
-      3634.6279999999997,
-      5
-    ],
-    [
-      3618.1625,
+      3702.245,
       2
-    ],
-    [
-      3608.63,
-      1
-    ]
-  ],
-  "resistance": [
-    [
-      3647.2899999999995,
-      3
-    ],
-    [
-      3665.5866666666666,
-      3
     ],
     [
       3680.4674999999997,
       4
+    ],
+    [
+      3665.5866666666666,
+      3
+    ]
+  ],
+  "resistance": [
+    [
+      3753.0266666666666,
+      3
+    ],
+    [
+      3778.105,
+      2
+    ],
+    [
+      3800.0,
+      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3634.63,
-      "entry": 3636.54,
-      "stop": 3623.17,
+      "zone": 3702.24,
+      "entry": 3704.15,
+      "stop": 3690.79,
       "targets": [
-        3665.59,
-        3680.47
+        3753.03,
+        3778.11
       ],
-      "rr": 2.2,
+      "rr": 3.7,
       "oz": 2.7,
       "risk_aud": 55,
       "aud_per_usd": 4,
       "with_trend": false,
       "half": true,
       "knife": false,
-      "confirmed": false,
+      "confirmed": true,
       "status": "near",
-      "touches": 5,
+      "touches": 2,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3647.29,
-      "entry": 3645.38,
-      "stop": 3658.74,
+      "zone": 3753.03,
+      "entry": 3751.12,
+      "stop": 3764.48,
       "targets": [
-        3618.16,
-        3608.63
+        3702.24,
+        3680.47
       ],
-      "rr": 2.0,
-      "oz": 5.4,
-      "risk_aud": 110,
-      "aud_per_usd": 8,
+      "rr": 3.7,
+      "oz": 2.7,
+      "risk_aud": 55,
+      "aud_per_usd": 4,
       "with_trend": true,
-      "half": false,
-      "knife": false,
-      "confirmed": true,
-      "status": "near",
+      "half": true,
+      "knife": true,
+      "confirmed": false,
+      "status": "waiting",
       "touches": 3,
       "ok": true
     }
