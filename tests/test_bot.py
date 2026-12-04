@@ -285,3 +285,65 @@ def test_brief_trend_turns_mixed_when_price_loses_fast_average():
     d = pd.DataFrame({"close": np.linspace(3400, 3700, 60)})
     assert brief.trend(h1.iloc[:190], d)[0] == "up"
     assert brief.trend(h1, d)[0] == "mixed"
+
+
+class PaperBroker:
+    env = "practice"
+
+    def __init__(self, mid=3706.0, closed=()):
+        self.px, self.open, self.closed, self.calls = mid, [], list(closed), []
+
+    def bot_trades(self, tag): return [t for t in self.open if t["clientExtensions"]["tag"] == tag]
+    def closed_trades(self, tag): return self.closed
+    def trade(self, tid): return next(t for t in self.closed if t["id"] == tid)
+    def mid(self, _): return self.px
+    def instrument(self): return {"tradeUnitsPrecision": 0, "minimumTradeSize": "1"}
+    def set_stop(self, tid, price): self.calls.append(("stop", tid, price))
+    def close(self, tid): self.calls.append(("close", tid))
+
+    def market(self, units, dist, tag, comment, take_profit):
+        self.open.append({"id": "7", "price": str(self.px), "currentUnits": str(units),
+                          "initialUnits": str(units), "clientExtensions": {"tag": tag, "comment": comment},
+                          "stopLossOrder": {"price": str(self.px - dist * (1 if units > 0 else -1))}})
+        self.calls.append(("open", units, round(dist, 2), take_profit))
+        return {"price": str(self.px), "tradeOpened": {"tradeID": "7"}}
+
+
+def test_paper_trader_follows_the_brief_rules():
+    from datetime import datetime, timezone
+    from goldbot import paper
+    now = datetime(2026, 12, 7, 3, 0, tzinfo=timezone.utc)
+    sent = []
+    send = lambda title, *a: sent.append(title)
+    buy = dict(side="BUY", status="LIVE NOW", ok=True, entry=3704.0, stop=3689.0,
+               targets=[3752.0, 3778.0], oz=4.8)
+    wait = dict(buy, side="SELL", status="near")
+
+    b = PaperBroker()
+    assert paper.run(b, [dict(buy, status="at level, NOT CONFIRMED")], 20, False, send, now)[0] == "no confirmed setup"
+    assert paper.run(b, [buy, wait], 20, True, send, now)[0].startswith("news block")
+    log, st = paper.run(b, [buy, wait], 20, False, send, now)
+    assert log == "opened" and st["open"] == ["7"]
+    kind, units, dist, tp = b.calls[-1]
+    assert kind == "open" and units == 4 and dist == 17.0 and tp == 3752.0   # 4.8oz*15/17, whole oz
+    assert sent[-1] == "AUTO PAPER: BUY opened"
+
+    assert paper.run(b, [buy], 20, False, send, now, st)[0] == "holding"     # one trade at a time
+    b.px = 3724.0                                                            # +18, more than 1R
+    assert paper.run(b, [buy], 20, False, send, now, st)[0].startswith("stop moved to entry")
+    assert b.calls[-1] == ("stop", "7", 3706.0)
+    assert paper.run(b, [buy], 20, True, send, now, st)[0] == "closed before news"
+
+    # stopped out between runs: reported once, and no more trades that Sydney day
+    lost = dict(b.open[0], realizedPL="-110.0", averageClosePrice="3689.0",
+                closeTime="2026-12-07T02:10:00.000000000Z")
+    b2 = PaperBroker(closed=[lost])
+    log, st2 = paper.run(b2, [buy], 20, False, send, now, {"open": ["7"]})
+    assert sent[-1] == "AUTO PAPER: EXIT BUY loss" and log.startswith("one loss today") and not b2.calls
+    assert paper.run(b2, [buy], 20, False, send, datetime(2026, 12, 8, 3, 0, tzinfo=timezone.utc), st2)[0] == "opened"
+
+    b3 = PaperBroker(mid=3730.0)                                             # ran away from the entry
+    assert "skipped" in paper.run(b3, [buy], 20, False, send, now)[0]
+    b3.env = "live"
+    with pytest.raises(RuntimeError):
+        paper.run(b3, [buy], 20, False, send, now)

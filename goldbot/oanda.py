@@ -48,17 +48,27 @@ class Oanda:
         p = self._req("GET", "/pricing", params={"instruments": instrument})["prices"][0]
         return (float(p["bids"][0]["price"]) + float(p["asks"][0]["price"])) / 2
 
-    def bot_trades(self):
+    def bot_trades(self, tag=TAG):
         trades = self._req("GET", "/openTrades")["trades"]
         return [t for t in trades if t["instrument"] == INSTRUMENT
-                and t.get("clientExtensions", {}).get("tag") == TAG]
+                and t.get("clientExtensions", {}).get("tag") == tag]
 
-    def market(self, units, stop_distance):
+    def trade(self, trade_id):
+        return self._req("GET", f"/trades/{trade_id}")["trade"]
+
+    def closed_trades(self, tag=TAG, count=50):
+        trades = self._req("GET", "/trades", params={"state": "CLOSED", "instrument": INSTRUMENT,
+                                                     "count": count})["trades"]
+        return [t for t in trades if t.get("clientExtensions", {}).get("tag") == tag]
+
+    def market(self, units, stop_distance, tag=TAG, comment="gold signal bot", take_profit=None):
         u = units if not float(units).is_integer() else int(units)
         body = {"order": {"type": "MARKET", "instrument": INSTRUMENT, "units": str(u),
                           "timeInForce": "FOK", "positionFill": "OPEN_ONLY",
                           "stopLossOnFill": {"distance": f"{stop_distance:.2f}"},
-                          "tradeClientExtensions": {"tag": TAG, "comment": "gold signal bot"}}}
+                          "tradeClientExtensions": {"tag": tag, "comment": comment}}}
+        if take_profit:
+            body["order"]["takeProfitOnFill"] = {"price": f"{take_profit:.2f}"}
         out = self._req("POST", "/orders", json=body)
         fill = out.get("orderFillTransaction")
         if not fill:

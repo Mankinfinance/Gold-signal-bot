@@ -325,7 +325,19 @@ def main():
             except Exception as e:
                 print("alert failed:", e)
             alerted[key] = now.isoformat()
-    JS.write_text(json.dumps(dict(time=now.isoformat(), price=price, trend=st, daily=lt,
+    paper = prev.get("paper", {})
+    pt = b.get("paper_trade", {})
+    if pt.get("enabled") and os.getenv("OANDA_ACCOUNT_ID"):
+        from . import paper as paper_mod
+        from .notify import send
+        from .oanda import Oanda
+        try:
+            log, paper = paper_mod.run(Oanda(os.environ["OANDA_TOKEN"], os.environ["OANDA_ACCOUNT_ID"],
+                                             "practice"), ss, a, blocked, send, now, paper)
+            print("paper trader:", log)
+        except Exception as e:
+            print("paper trader failed:", e)
+    JS.write_text(json.dumps(dict(time=now.isoformat(), price=price, trend=st, daily=lt, paper=paper,
                                   atr=round(a, 2), momentum=mom, move_2h=round(move, 2),
                                   news=news, support=sup, resistance=res,
                                   setups=ss, alerted=alerted), indent=2, default=float))
