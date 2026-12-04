@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-04T13:58:44.158600+00:00",
-  "price": 3709.76,
-  "trend": "down",
+  "time": "2026-12-04T14:04:32.113592+00:00",
+  "price": 3711.135,
+  "trend": "up",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 19.09,
+  "atr": 23.73,
   "momentum": "up",
-  "move_2h": 53.61,
+  "move_2h": 52.34,
   "news": "NEWS RISK: US jobs report at Fri 13:30 UTC. No new trades and be flat before it; gold can jump $40 and stops can slip.",
   "support": [
     [
@@ -16,12 +16,12 @@
       2
     ],
     [
-      3680.4674999999997,
-      4
+      3672.206666666667,
+      6
     ],
     [
-      3665.5866666666666,
-      3
+      3639.3762500000003,
+      8
     ]
   ],
   "resistance": [
@@ -42,18 +42,18 @@
     {
       "side": "BUY",
       "zone": 3702.24,
-      "entry": 3704.15,
-      "stop": 3690.79,
+      "entry": 3704.62,
+      "stop": 3688.0,
       "targets": [
         3753.03,
         3778.11
       ],
-      "rr": 3.7,
-      "oz": 2.7,
-      "risk_aud": 55,
-      "aud_per_usd": 4,
-      "with_trend": false,
-      "half": true,
+      "rr": 2.9,
+      "oz": 4.35,
+      "risk_aud": 110,
+      "aud_per_usd": 7,
+      "with_trend": true,
+      "half": false,
       "knife": false,
       "confirmed": true,
       "status": "near",
@@ -63,17 +63,17 @@
     {
       "side": "SELL",
       "zone": 3753.03,
-      "entry": 3751.12,
-      "stop": 3764.48,
+      "entry": 3750.65,
+      "stop": 3767.27,
       "targets": [
         3702.24,
-        3680.47
+        3672.21
       ],
-      "rr": 3.7,
-      "oz": 2.7,
-      "risk_aud": 55,
-      "aud_per_usd": 4,
-      "with_trend": true,
+      "rr": 2.9,
+      "oz": 2.1,
+      "risk_aud": 53,
+      "aud_per_usd": 3,
+      "with_trend": false,
       "half": true,
       "knife": true,
       "confirmed": false,
@@ -83,7 +83,6 @@
     }
   ],
   "alerted": {
-    "BUY@3645": "2026-12-04T06:04:08.945686+00:00",
     "SELL@3640": "2026-12-04T07:04:14.080962+00:00",
     "BUY@3635": "2026-12-04T09:04:18.280457+00:00",
     "SELL@3645": "2026-12-04T09:04:18.280457+00:00"
