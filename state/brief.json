@@ -1,11 +1,14 @@
 {
-  "time": "2026-12-04T10:34:57.817268+00:00",
-  "price": 3645.605,
+  "time": "2026-12-04T10:56:52.564193+00:00",
+  "price": 3645.01,
   "trend": "mixed",
   "daily": "down",
+  "paper": {
+    "open": []
+  },
   "atr": 20.53,
   "momentum": null,
-  "move_2h": 0.93,
+  "move_2h": -3.89,
   "news": "NEWS RISK: US jobs report at Fri 13:30 UTC. No new trades and be flat before it; gold can jump $40 and stops can slip.",
   "support": [
     [
@@ -74,13 +77,12 @@
       "half": false,
       "knife": false,
       "confirmed": false,
-      "status": "near",
+      "status": "waiting",
       "touches": 3,
       "ok": true
     }
   ],
   "alerted": {
-    "BUY@3700": "2026-12-04T02:55:26.806768+00:00",
     "BUY@3665": "2026-12-04T05:04:00.083227+00:00",
     "BUY@3645": "2026-12-04T06:04:08.945686+00:00",
     "SELL@3640": "2026-12-04T07:04:14.080962+00:00",
