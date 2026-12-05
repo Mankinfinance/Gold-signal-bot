@@ -67,3 +67,6 @@ Size 4.8 oz (AU$7 per $1), risk ~AU$109."
 2026-12-04 09:04,Gold setup: SELL zone reached,"Gold 3,641.92 is at the sell zone 3,647.
 Entry 3,645 after a rejection candle, stop 3,660, targets 3,618 / 3,609.
 Size 4.8 oz (AU$7 per $1), risk ~AU$109."
+2026-12-05 12:04,GOLD BOT weekly research,"Signals OFF: fixed demo strategy: Plus500 alerts off until the demo proves it
+Champion: 1d donchian_breakout
+Backtest, last 2 years (fixed strategy): 7 trades, win 71%, PF 8.14, total 11.58R, max DD 1.03R"
