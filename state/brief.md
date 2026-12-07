@@ -1,5 +1,5 @@
-**Gold brief Mon 07 Dec 07:04 UTC**
-Price 3,767.53 | short-term trend UP | daily trend up (20-day avg 3,747) | typical hourly move $22
+**Gold brief Mon 07 Dec 07:49 UTC**
+Price 3,770.51 | short-term trend UP | daily trend up (20-day avg 3,747) | typical hourly move $22
 Resistance: 3,778, 3,798*, 3,823*
 Support: 3,753*, 3,700, 3,679*
 - BUY near (with trend): entry 3,755, stop 3,740, targets 3,798 / 3,823 (R:R 2.8), 4.65 oz = AU$7/$1, risk ~AU$110
