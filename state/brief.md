@@ -1,5 +1,5 @@
-**Gold brief Tue 08 Dec 20:04 UTC**
-Price 3,763.55 | short-term trend MIXED | daily trend up (20-day avg 3,751) | typical hourly move $17
+**Gold brief Tue 08 Dec 20:15 UTC**
+Price 3,765.93 | short-term trend MIXED | daily trend up (20-day avg 3,751) | typical hourly move $17
 Resistance: 3,778, 3,797*, 3,823*
 Support: 3,753*, 3,700, 3,679*
 Heads up: US Fed rate decision at Wed 19:00 UTC. Be flat before it.

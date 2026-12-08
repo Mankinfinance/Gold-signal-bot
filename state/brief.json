@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-08T20:04:08.886743+00:00",
-  "price": 3763.55,
+  "time": "2026-12-08T20:15:45.269352+00:00",
+  "price": 3765.93,
   "trend": "mixed",
   "daily": "up",
   "paper": {
@@ -8,7 +8,7 @@
   },
   "atr": 16.7,
   "momentum": null,
-  "move_2h": -4.85,
+  "move_2h": -6.91,
   "news": "Heads up: US Fed rate decision at Wed 19:00 UTC. Be flat before it.",
   "support": [
     [
