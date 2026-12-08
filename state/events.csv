@@ -76,3 +76,8 @@ Size 4.95 oz (AU$8 per $1), risk ~AU$109."
 2026-12-07 13:04,AUTO PAPER: BUY opened,"4.2 oz BUY at 3,757.57 (practice account).
 Stop 3,741, target 3,778, both set at the broker."
 2026-12-07 15:04,AUTO PAPER: EXIT BUY profit,"4.2 oz BUY from 3,757.57 closed at 3,778.20. Result +130.17 (target or trailed stop)."
+2026-12-08 14:04,Gold setup: SELL confirmed,"Gold 3,772.99 is at the sell zone 3,778.
+A 15m rejection candle has closed there. Entry 3,776, stop 3,788, targets 3,753 / 3,700.
+Size 5.7 oz (AU$9 per $1), risk ~AU$104."
+2026-12-08 14:04,AUTO PAPER: SELL opened,"4.3 oz SELL at 3,772.53 (practice account).
+Stop 3,788, target 3,753, both set at the broker."
