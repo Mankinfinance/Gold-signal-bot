@@ -1,20 +1,16 @@
 {
-  "time": "2026-12-07T23:04:06.271664+00:00",
-  "price": 3781.075,
+  "time": "2026-12-08T00:04:08.705755+00:00",
+  "price": 3781.985,
   "trend": "up",
   "daily": "up",
   "paper": {
     "open": []
   },
-  "atr": 18.86,
+  "atr": 19.07,
   "momentum": null,
-  "move_2h": 12.17,
+  "move_2h": -3.14,
   "news": null,
   "support": [
-    [
-      3778.105,
-      1
-    ],
     [
       3751.136428571429,
       7
@@ -22,62 +18,67 @@
     [
       3700.0,
       1
+    ],
+    [
+      3678.8266666666664,
+      3
     ]
   ],
   "resistance": [
     [
-      3789.085,
-      1
-    ],
-    [
-      3798.218333333333,
-      3
+      3798.9125,
+      2
     ],
     [
       3823.34,
       2
+    ],
+    [
+      3850.0,
+      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3778.11,
-      "entry": 3779.99,
-      "stop": 3766.79,
+      "zone": 3751.14,
+      "entry": 3753.04,
+      "stop": 3739.7,
       "targets": [
+        3798.91,
         3823.34
       ],
-      "rr": 3.3,
-      "oz": 5.55,
-      "risk_aud": 111,
+      "rr": 3.4,
+      "oz": 5.4,
+      "risk_aud": 110,
       "aud_per_usd": 8,
       "with_trend": true,
       "half": false,
       "knife": false,
-      "confirmed": true,
-      "status": "at level, NO TRADE (tight range, wait for a break)",
-      "touches": 1,
+      "confirmed": false,
+      "status": "waiting",
+      "touches": 7,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3789.09,
-      "entry": 3787.2,
-      "stop": 3800.4,
+      "zone": 3798.91,
+      "entry": 3797.01,
+      "stop": 3810.35,
       "targets": [
         3751.14,
         3700.0
       ],
-      "rr": 2.7,
+      "rr": 3.4,
       "oz": 2.7,
-      "risk_aud": 54,
+      "risk_aud": 55,
       "aud_per_usd": 4,
       "with_trend": false,
       "half": true,
       "knife": false,
-      "confirmed": false,
+      "confirmed": true,
       "status": "near",
-      "touches": 1,
+      "touches": 2,
       "ok": true
     }
   ],
