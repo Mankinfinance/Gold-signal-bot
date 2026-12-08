@@ -1,20 +1,16 @@
 {
-  "time": "2026-12-08T15:04:12.654624+00:00",
-  "price": 3789.84,
-  "trend": "up",
+  "time": "2026-12-08T16:03:59.179836+00:00",
+  "price": 3774.9,
+  "trend": "mixed",
   "daily": "up",
   "paper": {
     "open": []
   },
-  "atr": 18.37,
+  "atr": 18.68,
   "momentum": null,
-  "move_2h": 14.33,
+  "move_2h": 5.61,
   "news": null,
   "support": [
-    [
-      3778.105,
-      1
-    ],
     [
       3752.972222222222,
       9
@@ -22,9 +18,17 @@
     [
       3700.0,
       1
+    ],
+    [
+      3679.46,
+      2
     ]
   ],
   "resistance": [
+    [
+      3778.105,
+      1
+    ],
     [
       3795.7641666666664,
       6
@@ -32,53 +36,49 @@
     [
       3823.34,
       2
-    ],
-    [
-      3850.0,
-      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3778.11,
-      "entry": 3779.94,
-      "stop": 3767.08,
+      "zone": 3752.97,
+      "entry": 3754.84,
+      "stop": 3741.77,
       "targets": [
-        3823.34,
-        3850.0
+        3778.11,
+        3795.76
       ],
-      "rr": 3.4,
-      "oz": 5.7,
-      "risk_aud": 112,
-      "aud_per_usd": 9,
-      "with_trend": true,
+      "rr": 1.8,
+      "oz": 5.55,
+      "risk_aud": 111,
+      "aud_per_usd": 8,
+      "with_trend": false,
       "half": false,
       "knife": false,
-      "confirmed": true,
-      "status": "near",
-      "touches": 1,
+      "confirmed": false,
+      "status": "waiting",
+      "touches": 9,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3795.76,
-      "entry": 3793.93,
-      "stop": 3806.79,
+      "zone": 3778.11,
+      "entry": 3776.24,
+      "stop": 3789.31,
       "targets": [
         3752.97,
         3700.0
       ],
-      "rr": 3.2,
-      "oz": 2.85,
-      "risk_aud": 56,
-      "aud_per_usd": 4,
+      "rr": 1.8,
+      "oz": 5.55,
+      "risk_aud": 111,
+      "aud_per_usd": 8,
       "with_trend": false,
-      "half": true,
+      "half": false,
       "knife": false,
       "confirmed": true,
-      "status": "near",
-      "touches": 6,
+      "status": "LIVE NOW",
+      "touches": 1,
       "ok": true
     }
   ],
