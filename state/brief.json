@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-09T05:04:05.925395+00:00",
-  "price": 3776.44,
+  "time": "2026-12-09T05:32:15.358224+00:00",
+  "price": 3767.095,
   "trend": "up",
   "daily": "up",
   "paper": {
     "open": []
   },
   "atr": 16.92,
-  "momentum": "up",
-  "move_2h": 28.43,
+  "momentum": null,
+  "move_2h": 0.7,
   "news": "Heads up: US Fed rate decision at Wed 19:00 UTC. Be flat before it.",
   "support": [
     [
@@ -26,15 +26,15 @@
   ],
   "resistance": [
     [
+      3778.105,
+      1
+    ],
+    [
       3795.0625,
       8
     ],
     [
       3823.34,
-      1
-    ],
-    [
-      3850.0,
       1
     ]
   ],
@@ -45,10 +45,10 @@
       "entry": 3755.49,
       "stop": 3743.65,
       "targets": [
-        3795.06,
-        3823.34
+        3778.11,
+        3795.06
       ],
-      "rr": 3.3,
+      "rr": 1.9,
       "oz": 5.85,
       "risk_aud": 105,
       "aud_per_usd": 9,
@@ -56,29 +56,29 @@
       "half": false,
       "knife": false,
       "confirmed": false,
-      "status": "waiting",
+      "status": "near",
       "touches": 9,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3795.06,
-      "entry": 3793.37,
-      "stop": 3805.21,
+      "zone": 3778.11,
+      "entry": 3776.41,
+      "stop": 3788.25,
       "targets": [
         3753.8,
         3736.67
       ],
-      "rr": 3.3,
+      "rr": 1.9,
       "oz": 3.0,
       "risk_aud": 54,
       "aud_per_usd": 5,
       "with_trend": false,
       "half": true,
-      "knife": true,
-      "confirmed": false,
-      "status": "waiting",
-      "touches": 8,
+      "knife": false,
+      "confirmed": true,
+      "status": "near",
+      "touches": 1,
       "ok": true
     }
   ],
