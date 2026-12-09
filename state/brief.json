@@ -1,20 +1,16 @@
 {
-  "time": "2026-12-09T06:04:09.555413+00:00",
-  "price": 3756.62,
+  "time": "2026-12-09T07:04:09.082395+00:00",
+  "price": 3751.205,
   "trend": "mixed",
   "daily": "up",
   "paper": {
     "open": []
   },
-  "atr": 17.63,
-  "momentum": null,
-  "move_2h": -21.39,
+  "atr": 17.01,
+  "momentum": "down",
+  "move_2h": -27.65,
   "news": "Heads up: US Fed rate decision at Wed 19:00 UTC. Be flat before it.",
   "support": [
-    [
-      3753.798333333333,
-      9
-    ],
     [
       3736.67,
       2
@@ -22,9 +18,17 @@
     [
       3700.0,
       1
+    ],
+    [
+      3679.46,
+      2
     ]
   ],
   "resistance": [
+    [
+      3753.798333333333,
+      9
+    ],
     [
       3778.105,
       1
@@ -32,57 +36,54 @@
     [
       3795.0625,
       8
-    ],
-    [
-      3823.34,
-      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3753.8,
-      "entry": 3755.56,
-      "stop": 3743.22,
+      "zone": 3736.67,
+      "entry": 3738.37,
+      "stop": 3726.46,
       "targets": [
         3778.11,
         3795.06
       ],
-      "rr": 1.8,
-      "oz": 5.85,
-      "risk_aud": 110,
-      "aud_per_usd": 9,
+      "rr": 3.3,
+      "oz": 3.0,
+      "risk_aud": 54,
+      "aud_per_usd": 5,
       "with_trend": false,
-      "half": false,
-      "knife": false,
+      "half": true,
+      "knife": true,
       "confirmed": false,
-      "status": "at level, NOT CONFIRMED (wait for a rejection candle)",
-      "touches": 9,
+      "status": "near",
+      "touches": 2,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3778.11,
-      "entry": 3776.34,
-      "stop": 3788.68,
+      "zone": 3753.8,
+      "entry": 3752.1,
+      "stop": 3764.01,
       "targets": [
-        3753.8,
-        3736.67
+        3700.0,
+        3679.46
       ],
-      "rr": 1.8,
+      "rr": 4.4,
       "oz": 5.85,
-      "risk_aud": 110,
+      "risk_aud": 106,
       "aud_per_usd": 9,
       "with_trend": false,
       "half": false,
       "knife": false,
-      "confirmed": false,
-      "status": "waiting",
-      "touches": 1,
+      "confirmed": true,
+      "status": "LIVE NOW",
+      "touches": 9,
       "ok": true
     }
   ],
   "alerted": {
-    "SELL@3770": "2026-12-09T01:04:05.300069+00:00"
+    "SELL@3770": "2026-12-09T01:04:05.300069+00:00",
+    "SELL@3755": "2026-12-09T07:04:09.082395+00:00"
   }
 }
