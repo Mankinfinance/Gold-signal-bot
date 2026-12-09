@@ -1,40 +1,40 @@
 {
-  "time": "2026-12-09T15:04:06.864759+00:00",
-  "price": 3791.85,
+  "time": "2026-12-09T16:04:04.625012+00:00",
+  "price": 3789.36,
   "trend": "up",
   "daily": "up",
   "paper": {
     "open": []
   },
-  "atr": 15.96,
+  "atr": 17.14,
   "momentum": null,
-  "move_2h": 16.34,
-  "news": "Heads up: US Fed rate decision at Wed 19:00 UTC. Be flat before it.",
+  "move_2h": 19.48,
+  "news": "NEWS RISK: US Fed rate decision at Wed 19:00 UTC. No new trades and be flat before it; gold can jump $40 and stops can slip.",
   "support": [
     [
       3778.105,
       1
     ],
     [
-      3753.4190000000003,
-      10
+      3769.415,
+      1
     ],
     [
-      3736.67,
-      2
+      3753.4190000000003,
+      10
     ]
   ],
   "resistance": [
     [
-      3794.6214999999997,
-      10
+      3794.344444444445,
+      9
     ],
     [
-      3823.34,
+      3816.855,
       1
     ],
     [
-      3850.0,
+      3823.34,
       1
     ]
   ],
@@ -42,47 +42,45 @@
     {
       "side": "BUY",
       "zone": 3778.11,
-      "entry": 3779.7,
-      "stop": 3768.53,
+      "entry": 3779.82,
+      "stop": 3767.82,
       "targets": [
-        3823.34,
-        3850.0
+        3816.86,
+        3823.34
       ],
-      "rr": 3.9,
+      "rr": 3.1,
       "oz": 5.7,
-      "risk_aud": 96,
+      "risk_aud": 104,
       "aud_per_usd": 9,
       "with_trend": true,
       "half": false,
       "knife": false,
-      "confirmed": true,
+      "confirmed": false,
       "status": "near",
       "touches": 1,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3794.62,
-      "entry": 3793.03,
-      "stop": 3804.2,
+      "zone": 3794.34,
+      "entry": 3792.63,
+      "stop": 3804.63,
       "targets": [
-        3753.42,
-        3736.67
+        3769.41,
+        3753.42
       ],
-      "rr": 3.5,
-      "oz": 3.3,
-      "risk_aud": 56,
+      "rr": 1.9,
+      "oz": 3.0,
+      "risk_aud": 54,
       "aud_per_usd": 5,
       "with_trend": false,
       "half": true,
       "knife": false,
-      "confirmed": false,
-      "status": "at level, NOT CONFIRMED (wait for a rejection candle)",
-      "touches": 10,
+      "confirmed": true,
+      "status": "at level, NO TRADE (news)",
+      "touches": 9,
       "ok": true
     }
   ],
-  "alerted": {
-    "SELL@3755": "2026-12-09T07:04:09.082395+00:00"
-  }
+  "alerted": {}
 }
