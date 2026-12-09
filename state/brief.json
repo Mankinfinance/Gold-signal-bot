@@ -1,32 +1,18 @@
 {
-  "time": "2026-12-09T19:04:03.140643+00:00",
-  "price": 3749.77,
+  "time": "2026-12-09T20:03:54.669073+00:00",
+  "price": 3803.245,
   "trend": "up",
   "daily": "up",
   "paper": {
     "open": []
   },
-  "atr": 16.48,
+  "atr": 20.95,
   "momentum": null,
-  "move_2h": -1.51,
-  "news": "NEWS RISK: US Fed rate decision at Wed 19:00 UTC. No new trades and be flat before it; gold can jump $40 and stops can slip.",
+  "move_2h": 10.86,
+  "news": null,
   "support": [
     [
-      3736.67,
-      2
-    ],
-    [
-      3700.0,
-      1
-    ],
-    [
-      3678.985,
-      1
-    ]
-  ],
-  "resistance": [
-    [
-      3753.4190000000003,
+      3792.7205000000004,
       10
     ],
     [
@@ -34,51 +20,65 @@
       1
     ],
     [
-      3778.105,
+      3753.4190000000003,
+      10
+    ]
+  ],
+  "resistance": [
+    [
+      3819.0166666666664,
+      3
+    ],
+    [
+      3850.0,
+      1
+    ],
+    [
+      3900.0,
       1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3736.67,
-      "entry": 3738.32,
-      "stop": 3726.78,
+      "zone": 3792.72,
+      "entry": 3794.82,
+      "stop": 3780.15,
       "targets": [
-        3769.41,
-        3778.11
+        3819.02,
+        3850.0
       ],
-      "rr": 2.7,
-      "oz": 5.85,
-      "risk_aud": 103,
-      "aud_per_usd": 9,
+      "rr": 1.7,
+      "oz": 4.95,
+      "risk_aud": 110,
+      "aud_per_usd": 8,
       "with_trend": true,
       "half": false,
       "knife": false,
-      "confirmed": false,
+      "confirmed": true,
       "status": "near",
-      "touches": 2,
+      "touches": 10,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3753.42,
-      "entry": 3751.77,
-      "stop": 3763.31,
+      "zone": 3819.02,
+      "entry": 3816.92,
+      "stop": 3831.59,
       "targets": [
-        3700.0,
-        3678.99
+        3792.72,
+        3769.41
       ],
-      "rr": 4.5,
-      "oz": 3.15,
-      "risk_aud": 55,
-      "aud_per_usd": 5,
+      "rr": 1.7,
+      "oz": 2.4,
+      "risk_aud": 53,
+      "aud_per_usd": 4,
       "with_trend": false,
       "half": true,
       "knife": false,
       "confirmed": false,
-      "status": "at level, NO TRADE (news)",
-      "touches": 10,
+      "status": "near",
+      "touches": 3,
       "ok": true
     }
   ],
