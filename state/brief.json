@@ -1,16 +1,20 @@
 {
-  "time": "2026-12-09T13:04:13.761290+00:00",
-  "price": 3771.04,
+  "time": "2026-12-09T14:03:59.932467+00:00",
+  "price": 3780.61,
   "trend": "up",
   "daily": "up",
   "paper": {
     "open": []
   },
-  "atr": 15.89,
+  "atr": 15.75,
   "momentum": null,
-  "move_2h": -3.95,
+  "move_2h": 1.74,
   "news": "Heads up: US Fed rate decision at Wed 19:00 UTC. Be flat before it.",
   "support": [
+    [
+      3778.105,
+      1
+    ],
     [
       3753.4190000000003,
       10
@@ -18,67 +22,63 @@
     [
       3736.67,
       2
-    ],
-    [
-      3700.0,
-      1
     ]
   ],
   "resistance": [
     [
-      3778.105,
-      1
-    ],
-    [
-      3794.344444444445,
-      9
+      3793.7699999999995,
+      10
     ],
     [
       3823.34,
+      1
+    ],
+    [
+      3850.0,
       1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3753.42,
-      "entry": 3755.01,
-      "stop": 3743.89,
+      "zone": 3778.11,
+      "entry": 3779.68,
+      "stop": 3768.65,
       "targets": [
-        3778.11,
-        3794.34
+        3823.34,
+        3850.0
       ],
-      "rr": 2.1,
+      "rr": 4.0,
       "oz": 5.85,
-      "risk_aud": 99,
+      "risk_aud": 98,
       "aud_per_usd": 9,
       "with_trend": true,
       "half": false,
       "knife": false,
-      "confirmed": false,
-      "status": "waiting",
-      "touches": 10,
+      "confirmed": true,
+      "status": "at level, NO TRADE (tight range, wait for a break)",
+      "touches": 1,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3778.11,
-      "entry": 3776.52,
-      "stop": 3787.64,
+      "zone": 3793.77,
+      "entry": 3792.19,
+      "stop": 3803.22,
       "targets": [
         3753.42,
         3736.67
       ],
-      "rr": 2.1,
+      "rr": 3.5,
       "oz": 3.3,
-      "risk_aud": 56,
+      "risk_aud": 55,
       "aud_per_usd": 5,
       "with_trend": false,
       "half": true,
       "knife": false,
       "confirmed": false,
       "status": "near",
-      "touches": 1,
+      "touches": 10,
       "ok": true
     }
   ],
