@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-09T16:04:04.625012+00:00",
-  "price": 3789.36,
+  "time": "2026-12-09T17:04:12.286875+00:00",
+  "price": 3787.13,
   "trend": "up",
   "daily": "up",
   "paper": {
     "open": []
   },
-  "atr": 17.14,
+  "atr": 17.29,
   "momentum": null,
-  "move_2h": 19.48,
+  "move_2h": -5.97,
   "news": "NEWS RISK: US Fed rate decision at Wed 19:00 UTC. No new trades and be flat before it; gold can jump $40 and stops can slip.",
   "support": [
     [
@@ -42,15 +42,15 @@
     {
       "side": "BUY",
       "zone": 3778.11,
-      "entry": 3779.82,
-      "stop": 3767.82,
+      "entry": 3779.83,
+      "stop": 3767.73,
       "targets": [
         3816.86,
         3823.34
       ],
       "rr": 3.1,
       "oz": 5.7,
-      "risk_aud": 104,
+      "risk_aud": 105,
       "aud_per_usd": 9,
       "with_trend": true,
       "half": false,
@@ -63,21 +63,21 @@
     {
       "side": "SELL",
       "zone": 3794.34,
-      "entry": 3792.63,
-      "stop": 3804.63,
+      "entry": 3792.62,
+      "stop": 3804.72,
       "targets": [
         3769.41,
         3753.42
       ],
       "rr": 1.9,
       "oz": 3.0,
-      "risk_aud": 54,
+      "risk_aud": 55,
       "aud_per_usd": 5,
       "with_trend": false,
       "half": true,
       "knife": false,
       "confirmed": true,
-      "status": "at level, NO TRADE (news)",
+      "status": "near",
       "touches": 9,
       "ok": true
     }
