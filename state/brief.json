@@ -1,34 +1,30 @@
 {
-  "time": "2026-12-09T02:04:06.139836+00:00",
-  "price": 3749.45,
+  "time": "2026-12-09T03:03:58.076776+00:00",
+  "price": 3760.68,
   "trend": "mixed",
   "daily": "up",
   "paper": {
     "open": []
   },
-  "atr": 16.66,
+  "atr": 16.9,
   "momentum": null,
-  "move_2h": -6.88,
+  "move_2h": -9.52,
   "news": "Heads up: US Fed rate decision at Wed 19:00 UTC. Be flat before it.",
   "support": [
     [
-      3738.81,
+      3753.798333333333,
+      9
+    ],
+    [
+      3736.67,
       1
     ],
     [
       3700.0,
       1
-    ],
-    [
-      3679.46,
-      2
     ]
   ],
   "resistance": [
-    [
-      3753.798333333333,
-      9
-    ],
     [
       3775.2875,
       2
@@ -36,49 +32,53 @@
     [
       3796.5607142857143,
       7
+    ],
+    [
+      3823.34,
+      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3738.81,
-      "entry": 3740.48,
-      "stop": 3728.81,
+      "zone": 3753.8,
+      "entry": 3755.49,
+      "stop": 3743.66,
       "targets": [
         3775.29,
         3796.56
       ],
-      "rr": 3.0,
+      "rr": 1.7,
       "oz": 5.85,
-      "risk_aud": 103,
+      "risk_aud": 105,
+      "aud_per_usd": 9,
+      "with_trend": false,
+      "half": false,
+      "knife": false,
+      "confirmed": true,
+      "status": "near",
+      "touches": 9,
+      "ok": true
+    },
+    {
+      "side": "SELL",
+      "zone": 3775.29,
+      "entry": 3773.6,
+      "stop": 3785.43,
+      "targets": [
+        3753.8,
+        3736.67
+      ],
+      "rr": 1.7,
+      "oz": 5.85,
+      "risk_aud": 105,
       "aud_per_usd": 9,
       "with_trend": false,
       "half": false,
       "knife": false,
       "confirmed": false,
       "status": "near",
-      "touches": 1,
-      "ok": true
-    },
-    {
-      "side": "SELL",
-      "zone": 3753.8,
-      "entry": 3752.13,
-      "stop": 3763.8,
-      "targets": [
-        3700.0,
-        3679.46
-      ],
-      "rr": 4.5,
-      "oz": 5.85,
-      "risk_aud": 103,
-      "aud_per_usd": 9,
-      "with_trend": false,
-      "half": false,
-      "knife": false,
-      "confirmed": true,
-      "status": "at level, NO TRADE (tight range, wait for a break)",
-      "touches": 9,
+      "touches": 2,
       "ok": true
     }
   ],
