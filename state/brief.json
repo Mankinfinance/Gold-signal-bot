@@ -1,19 +1,19 @@
 {
-  "time": "2026-12-09T01:04:05.300069+00:00",
-  "price": 3769.97,
+  "time": "2026-12-09T02:04:06.139836+00:00",
+  "price": 3749.45,
   "trend": "mixed",
   "daily": "up",
   "paper": {
     "open": []
   },
-  "atr": 15.36,
+  "atr": 16.66,
   "momentum": null,
-  "move_2h": 3.7,
+  "move_2h": -6.88,
   "news": "Heads up: US Fed rate decision at Wed 19:00 UTC. Be flat before it.",
   "support": [
     [
-      3753.6805,
-      10
+      3738.81,
+      1
     ],
     [
       3700.0,
@@ -26,12 +26,12 @@
   ],
   "resistance": [
     [
-      3772.47,
-      1
+      3753.798333333333,
+      9
     ],
     [
-      3778.105,
-      1
+      3775.2875,
+      2
     ],
     [
       3796.5607142857143,
@@ -41,44 +41,44 @@
   "setups": [
     {
       "side": "BUY",
-      "zone": 3753.68,
-      "entry": 3755.22,
-      "stop": 3744.47,
+      "zone": 3738.81,
+      "entry": 3740.48,
+      "stop": 3728.81,
       "targets": [
-        3772.47,
-        3778.11
+        3775.29,
+        3796.56
       ],
-      "rr": 1.6,
+      "rr": 3.0,
       "oz": 5.85,
-      "risk_aud": 96,
+      "risk_aud": 103,
       "aud_per_usd": 9,
       "with_trend": false,
       "half": false,
       "knife": false,
       "confirmed": false,
-      "status": "waiting",
-      "touches": 10,
+      "status": "near",
+      "touches": 1,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3772.47,
-      "entry": 3770.93,
-      "stop": 3781.68,
+      "zone": 3753.8,
+      "entry": 3752.13,
+      "stop": 3763.8,
       "targets": [
-        3753.68,
-        3700.0
+        3700.0,
+        3679.46
       ],
-      "rr": 1.6,
+      "rr": 4.5,
       "oz": 5.85,
-      "risk_aud": 96,
+      "risk_aud": 103,
       "aud_per_usd": 9,
       "with_trend": false,
       "half": false,
       "knife": false,
       "confirmed": true,
-      "status": "LIVE NOW",
-      "touches": 1,
+      "status": "at level, NO TRADE (tight range, wait for a break)",
+      "touches": 9,
       "ok": true
     }
   ],
