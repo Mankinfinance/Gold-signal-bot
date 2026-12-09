@@ -1,4 +1,4 @@
-**Gold brief Wed 09 Dec 22:04 UTC**
+**Gold brief Wed 09 Dec 23:04 UTC**
 Price 3,833.47 | short-term trend UP | daily trend up (20-day avg 3,759) | typical hourly move $28
 Resistance: 3,852*, 3,900, 3,950
 Support: 3,820*, 3,773*, 3,737
