@@ -1,18 +1,20 @@
 {
-  "time": "2026-12-10T11:04:14.921346+00:00",
-  "price": 3775.295,
+  "time": "2026-12-10T12:03:58.009309+00:00",
+  "price": 3779.035,
   "trend": "mixed",
   "daily": "up",
   "paper": {
-    "open": [
-      "17"
-    ]
+    "open": []
   },
-  "atr": 25.42,
+  "atr": 24.69,
   "momentum": null,
-  "move_2h": 7.89,
+  "move_2h": 20.15,
   "news": null,
   "support": [
+    [
+      3754.872692307693,
+      13
+    ],
     [
       3736.67,
       1
@@ -20,13 +22,13 @@
     [
       3717.665,
       2
-    ],
-    [
-      3700.0,
-      1
     ]
   ],
   "resistance": [
+    [
+      3792.8895,
+      10
+    ],
     [
       3823.661666666667,
       3
@@ -34,53 +36,49 @@
     [
       3852.9166666666665,
       3
-    ],
-    [
-      3900.0,
-      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3736.67,
-      "entry": 3739.21,
-      "stop": 3721.42,
+      "zone": 3754.87,
+      "entry": 3757.34,
+      "stop": 3740.06,
       "targets": [
-        3823.66,
-        3852.92
+        3792.89,
+        3823.66
       ],
-      "rr": 4.7,
-      "oz": 4.05,
-      "risk_aud": 109,
+      "rr": 2.1,
+      "oz": 4.2,
+      "risk_aud": 110,
       "aud_per_usd": 6,
       "with_trend": false,
       "half": false,
       "knife": false,
       "confirmed": false,
-      "status": "waiting",
-      "touches": 1,
+      "status": "near",
+      "touches": 13,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3823.66,
-      "entry": 3821.12,
-      "stop": 3838.91,
+      "zone": 3792.89,
+      "entry": 3790.42,
+      "stop": 3807.7,
       "targets": [
-        3736.67,
-        3717.66
+        3754.87,
+        3736.67
       ],
-      "rr": 4.7,
-      "oz": 4.05,
-      "risk_aud": 109,
+      "rr": 2.1,
+      "oz": 4.2,
+      "risk_aud": 110,
       "aud_per_usd": 6,
       "with_trend": false,
       "half": false,
       "knife": false,
-      "confirmed": false,
-      "status": "waiting",
-      "touches": 3,
+      "confirmed": true,
+      "status": "near",
+      "touches": 10,
       "ok": true
     }
   ],
