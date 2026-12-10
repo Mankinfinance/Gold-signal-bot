@@ -1,20 +1,18 @@
 {
-  "time": "2026-12-10T07:04:16.500341+00:00",
-  "price": 3779.765,
+  "time": "2026-12-10T08:04:07.703815+00:00",
+  "price": 3765.765,
   "trend": "mixed",
   "daily": "up",
   "paper": {
-    "open": []
+    "open": [
+      "17"
+    ]
   },
-  "atr": 27.68,
+  "atr": 27.2,
   "momentum": null,
-  "move_2h": -12.04,
+  "move_2h": -14.69,
   "news": null,
   "support": [
-    [
-      3770.618571428571,
-      21
-    ],
     [
       3736.67,
       1
@@ -22,9 +20,17 @@
     [
       3717.665,
       2
+    ],
+    [
+      3700.0,
+      1
     ]
   ],
   "resistance": [
+    [
+      3770.618571428571,
+      21
+    ],
     [
       3823.661666666667,
       3
@@ -32,55 +38,53 @@
     [
       3852.9166666666665,
       3
-    ],
-    [
-      3900.0,
-      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3770.62,
-      "entry": 3773.39,
-      "stop": 3754.01,
-      "targets": [
-        3823.66,
-        3852.92
-      ],
-      "rr": 2.6,
-      "oz": 3.75,
-      "risk_aud": 110,
-      "aud_per_usd": 6,
-      "with_trend": false,
-      "half": false,
-      "knife": false,
-      "confirmed": true,
-      "status": "near",
-      "touches": 21,
-      "ok": true
-    },
-    {
-      "side": "SELL",
-      "zone": 3823.66,
-      "entry": 3820.89,
-      "stop": 3840.27,
+      "zone": 3736.67,
+      "entry": 3739.39,
+      "stop": 3720.35,
       "targets": [
         3770.62,
-        3736.67
+        3823.66
       ],
-      "rr": 2.6,
+      "rr": 1.6,
       "oz": 3.75,
-      "risk_aud": 110,
+      "risk_aud": 109,
       "aud_per_usd": 6,
       "with_trend": false,
       "half": false,
       "knife": false,
       "confirmed": false,
       "status": "waiting",
-      "touches": 3,
+      "touches": 1,
+      "ok": true
+    },
+    {
+      "side": "SELL",
+      "zone": 3770.62,
+      "entry": 3767.9,
+      "stop": 3786.94,
+      "targets": [
+        3736.67,
+        3717.66
+      ],
+      "rr": 1.6,
+      "oz": 3.75,
+      "risk_aud": 109,
+      "aud_per_usd": 6,
+      "with_trend": false,
+      "half": false,
+      "knife": false,
+      "confirmed": true,
+      "status": "LIVE NOW",
+      "touches": 21,
       "ok": true
     }
   ],
-  "alerted": {}
+  "alerted": {
+    "SELL@3770": "2026-12-10T08:04:07.703815+00:00"
+  }
 }
