@@ -1,8 +1,7 @@
-**Gold brief Fri 11 Dec 16:04 UTC**
-Price 3,693.07 | short-term trend DOWN | daily trend down (20-day avg 3,752) | typical hourly move $24
-Resistance: 3,700, 3,718, 3,752*
-Support: 3,682, 3,644*, 3,600
-Tight range 3,682 to 3,700: no edge inside it, wait for a break.
-- BUY near (counter-trend, half size): entry 3,684, stop 3,667, targets 3,718 / 3,752 (R:R 2.0), 2.1 oz = AU$3/$1, risk ~AU$54
-- SELL at level, NO TRADE (tight range, wait for a break) (with trend): entry 3,698, stop 3,714, targets 3,644 / 3,600 (R:R 3.2), 4.2 oz = AU$6/$1, risk ~AU$108
+**Gold brief Fri 11 Dec 17:04 UTC**
+Price 3,716.83 | short-term trend MIXED | daily trend down (20-day avg 3,752) | typical hourly move $25
+Resistance: 3,752*, 3,795*, 3,824*
+Support: 3,700, 3,682, 3,644*
+- BUY near (range): entry 3,702, stop 3,685, targets 3,752 / 3,795 (R:R 2.9), 4.2 oz = AU$6/$1, risk ~AU$110
+- SELL waiting (range): entry 3,749, stop 3,766, targets 3,700 / 3,682 (R:R 2.9), 4.2 oz = AU$6/$1, risk ~AU$110
 Sizing: 2.0% of AU$5,591. * = level tested more than once. LIVE NOW means price is at the level and a 15m rejection candle has closed there. Stop goes on at entry. One loss ends the day.
