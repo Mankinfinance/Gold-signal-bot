@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-11T20:03:55.867760+00:00",
-  "price": 3721.385,
+  "time": "2026-12-11T20:42:06.970415+00:00",
+  "price": 3721.885,
   "trend": "mixed",
   "daily": "down",
   "paper": {
@@ -10,7 +10,7 @@
   },
   "atr": 21.75,
   "momentum": null,
-  "move_2h": 1.85,
+  "move_2h": -0.84,
   "news": null,
   "support": [
     [
