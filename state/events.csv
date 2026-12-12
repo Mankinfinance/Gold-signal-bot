@@ -105,3 +105,6 @@ A 15m rejection candle has closed there. Entry 3,720, stop 3,703, targets 3,752 
 Size 4.35 oz (AU$7 per $1), risk ~AU$111."
 2026-12-11 18:04,AUTO PAPER: BUY opened,"3.3 oz BUY at 3,724.88 (practice account).
 Stop 3,703, target 3,752, both set at the broker."
+2026-12-12 18:23,GOLD BOT weekly research,"Signals OFF: fixed demo strategy: Plus500 alerts off until the demo proves it
+Champion: 1d donchian_breakout
+Backtest, last 2 years (fixed strategy): 7 trades, win 71%, PF 8.14, total 11.58R, max DD 1.03R"
