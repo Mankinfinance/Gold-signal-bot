@@ -1,2 +1,2 @@
-**Gold brief Sat 12 Dec 10:57 UTC**
+**Gold brief Sun 13 Dec 00:03 UTC**
 Market closed (last price 3,732.05 at Fri 21:45 UTC).
