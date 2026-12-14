@@ -1,16 +1,20 @@
 {
-  "time": "2026-12-14T11:03:57.731890+00:00",
-  "price": 3680.15,
+  "time": "2026-12-14T12:03:58.637268+00:00",
+  "price": 3689.365,
   "trend": "down",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 17.25,
+  "atr": 16.97,
   "momentum": null,
-  "move_2h": -12.95,
+  "move_2h": 0.14,
   "news": null,
   "support": [
+    [
+      3683.18,
+      1
+    ],
     [
       3675.465,
       1
@@ -18,17 +22,9 @@
     [
       3650.0,
       1
-    ],
-    [
-      3641.615,
-      2
     ]
   ],
   "resistance": [
-    [
-      3683.18,
-      1
-    ],
     [
       3700.0,
       1
@@ -36,48 +32,52 @@
     [
       3716.9725,
       2
+    ],
+    [
+      3739.023333333333,
+      3
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3675.47,
-      "entry": 3677.19,
-      "stop": 3665.11,
+      "zone": 3683.18,
+      "entry": 3684.88,
+      "stop": 3673.0,
       "targets": [
-        3700.0,
-        3716.97
+        3716.97,
+        3739.02
       ],
-      "rr": 1.9,
+      "rr": 2.7,
       "oz": 3.0,
-      "risk_aud": 56,
+      "risk_aud": 55,
       "aud_per_usd": 5,
       "with_trend": false,
       "half": true,
       "knife": false,
       "confirmed": true,
-      "status": "at level, NO TRADE (tight range, wait for a break)",
+      "status": "near",
       "touches": 1,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3683.18,
-      "entry": 3681.45,
-      "stop": 3693.53,
+      "zone": 3700.0,
+      "entry": 3698.3,
+      "stop": 3710.18,
       "targets": [
-        3650.0,
-        3641.61
+        3675.47,
+        3650.0
       ],
-      "rr": 2.6,
+      "rr": 1.9,
       "oz": 5.85,
-      "risk_aud": 109,
+      "risk_aud": 107,
       "aud_per_usd": 9,
       "with_trend": true,
       "half": false,
       "knife": false,
-      "confirmed": true,
-      "status": "at level, NO TRADE (tight range, wait for a break)",
+      "confirmed": false,
+      "status": "near",
       "touches": 1,
       "ok": true
     }
