@@ -109,3 +109,8 @@ Stop 3,703, target 3,752, both set at the broker."
 Champion: 1d donchian_breakout
 Backtest, last 2 years (fixed strategy): 7 trades, win 71%, PF 8.14, total 11.58R, max DD 1.03R"
 2026-12-14 03:04,AUTO PAPER: EXIT BUY loss,"3.3 oz BUY from 3,724.88 closed at 3,703.51. Result -109.40 (stop)."
+2026-12-15 01:04,Gold setup: SELL confirmed,"Gold 3,672.71 is at the sell zone 3,675.
+A 15m rejection candle has closed there. Entry 3,674, stop 3,686, targets 3,654 / 3,642.
+Size 5.85 oz (AU$9 per $1), risk ~AU$107."
+2026-12-15 01:04,AUTO PAPER: SELL opened,"5.5 oz SELL at 3,672.80 (practice account).
+Stop 3,686, target 3,654, both set at the broker."
