@@ -118,3 +118,8 @@ Stop 3,686, target 3,654, both set at the broker."
 2026-12-15 06:04,Gold setup: SELL confirmed,"Gold 3,695.99 is at the sell zone 3,700.
 A 15m rejection candle has closed there. Entry 3,698, stop 3,710, targets 3,675 / 3,654.
 Size 5.85 oz (AU$9 per $1), risk ~AU$106."
+2026-12-16 05:04,Gold setup: BUY confirmed,"Gold 3,686.45 is at the buy zone 3,683.
+A 15m rejection candle has closed there. Entry 3,685, stop 3,673, targets 3,702 / 3,715.
+Size 3.15 oz (AU$5 per $1), risk ~AU$56."
+2026-12-16 05:04,AUTO PAPER: BUY opened,"2.7 oz BUY at 3,686.57 (practice account).
+Stop 3,673, target 3,702, both set at the broker."
