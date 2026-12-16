@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-16T07:04:18.777864+00:00",
-  "price": 3680.055,
+  "time": "2026-12-16T07:57:58.384218+00:00",
+  "price": 3676.99,
   "trend": "down",
   "daily": "down",
   "paper": {
@@ -10,7 +10,7 @@
   },
   "atr": 15.5,
   "momentum": null,
-  "move_2h": -6.84,
+  "move_2h": -2.73,
   "news": null,
   "support": [
     [
@@ -57,7 +57,7 @@
       "with_trend": false,
       "half": true,
       "knife": false,
-      "confirmed": true,
+      "confirmed": false,
       "status": "near",
       "touches": 4,
       "ok": true
@@ -78,8 +78,8 @@
       "with_trend": true,
       "half": false,
       "knife": false,
-      "confirmed": false,
-      "status": "at level, NO TRADE (tight range, wait for a break)",
+      "confirmed": true,
+      "status": "near",
       "touches": 1,
       "ok": true
     }
