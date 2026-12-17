@@ -1,16 +1,20 @@
 {
-  "time": "2026-12-17T17:04:24.451383+00:00",
-  "price": 3689.23,
+  "time": "2026-12-17T18:04:05.936259+00:00",
+  "price": 3711.675,
   "trend": "mixed",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 14.68,
-  "momentum": null,
-  "move_2h": 12.2,
+  "atr": 15.86,
+  "momentum": "up",
+  "move_2h": 36.2,
   "news": null,
   "support": [
+    [
+      3701.036666666667,
+      3
+    ],
     [
       3683.9725,
       2
@@ -18,67 +22,63 @@
     [
       3672.13875,
       4
-    ],
-    [
-      3651.5879999999997,
-      5
     ]
   ],
   "resistance": [
     [
-      3700.5024999999996,
-      4
-    ],
-    [
-      3714.77625,
-      4
+      3714.2780000000007,
+      5
     ],
     [
       3726.695,
+      1
+    ],
+    [
+      3740.2,
       1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3683.97,
-      "entry": 3685.44,
-      "stop": 3675.16,
+      "zone": 3701.04,
+      "entry": 3702.62,
+      "stop": 3691.52,
       "targets": [
-        3714.78,
-        3726.7
+        3726.7,
+        3740.2
       ],
-      "rr": 2.9,
-      "oz": 5.85,
-      "risk_aud": 93,
+      "rr": 2.2,
+      "oz": 5.7,
+      "risk_aud": 98,
       "aud_per_usd": 9,
       "with_trend": false,
       "half": false,
       "knife": false,
       "confirmed": true,
       "status": "near",
-      "touches": 2,
+      "touches": 3,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3700.5,
-      "entry": 3699.03,
-      "stop": 3709.31,
+      "zone": 3714.28,
+      "entry": 3712.69,
+      "stop": 3723.8,
       "targets": [
-        3672.14,
-        3651.59
+        3683.97,
+        3672.14
       ],
       "rr": 2.6,
-      "oz": 5.85,
-      "risk_aud": 93,
-      "aud_per_usd": 9,
+      "oz": 3.15,
+      "risk_aud": 54,
+      "aud_per_usd": 5,
       "with_trend": false,
-      "half": false,
-      "knife": false,
+      "half": true,
+      "knife": true,
       "confirmed": false,
-      "status": "near",
-      "touches": 4,
+      "status": "at level, NO TRADE (tight range, wait for a break)",
+      "touches": 5,
       "ok": true
     }
   ],
