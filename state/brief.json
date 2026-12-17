@@ -1,37 +1,37 @@
 {
-  "time": "2026-12-17T13:04:11.078589+00:00",
-  "price": 3690.75,
+  "time": "2026-12-17T14:04:02.432238+00:00",
+  "price": 3673.625,
   "trend": "mixed",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 13.84,
+  "atr": 14.78,
   "momentum": null,
-  "move_2h": 11.46,
+  "move_2h": -1.64,
   "news": null,
   "support": [
+    [
+      3651.5879999999997,
+      5
+    ],
+    [
+      3641.615,
+      1
+    ],
+    [
+      3613.645,
+      2
+    ]
+  ],
+  "resistance": [
     [
       3683.9725,
       2
     ],
     [
-      3672.13875,
-      4
-    ],
-    [
-      3651.5879999999997,
-      5
-    ]
-  ],
-  "resistance": [
-    [
-      3694.745,
-      1
-    ],
-    [
-      3702.105,
-      2
+      3701.036666666667,
+      3
     ],
     [
       3714.77625,
@@ -41,16 +41,37 @@
   "setups": [
     {
       "side": "BUY",
-      "zone": 3683.97,
-      "entry": 3685.36,
-      "stop": 3675.67,
+      "zone": 3651.59,
+      "entry": 3653.07,
+      "stop": 3642.72,
       "targets": [
-        3702.11,
-        3714.78
+        3683.97,
+        3701.04
       ],
-      "rr": 1.7,
+      "rr": 3.0,
       "oz": 5.85,
-      "risk_aud": 88,
+      "risk_aud": 94,
+      "aud_per_usd": 9,
+      "with_trend": false,
+      "half": false,
+      "knife": false,
+      "confirmed": false,
+      "status": "waiting",
+      "touches": 5,
+      "ok": true
+    },
+    {
+      "side": "SELL",
+      "zone": 3683.97,
+      "entry": 3682.49,
+      "stop": 3692.84,
+      "targets": [
+        3651.59,
+        3641.61
+      ],
+      "rr": 3.0,
+      "oz": 5.85,
+      "risk_aud": 94,
       "aud_per_usd": 9,
       "with_trend": false,
       "half": false,
@@ -58,27 +79,6 @@
       "confirmed": true,
       "status": "near",
       "touches": 2,
-      "ok": true
-    },
-    {
-      "side": "SELL",
-      "zone": 3694.74,
-      "entry": 3693.36,
-      "stop": 3703.05,
-      "targets": [
-        3672.14,
-        3651.59
-      ],
-      "rr": 2.2,
-      "oz": 5.85,
-      "risk_aud": 88,
-      "aud_per_usd": 9,
-      "with_trend": false,
-      "half": false,
-      "knife": false,
-      "confirmed": false,
-      "status": "at level, NO TRADE (tight range, wait for a break)",
-      "touches": 1,
       "ok": true
     }
   ],
