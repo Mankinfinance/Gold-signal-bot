@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-17T19:04:13.197227+00:00",
-  "price": 3706.105,
+  "time": "2026-12-17T19:40:28.383248+00:00",
+  "price": 3712.19,
   "trend": "up",
   "daily": "down",
   "paper": {
     "open": []
   },
   "atr": 15.91,
-  "momentum": "up",
-  "move_2h": 28.32,
+  "momentum": null,
+  "move_2h": 14.48,
   "news": null,
   "support": [
     [
@@ -50,7 +50,7 @@
       ],
       "rr": 2.2,
       "oz": 5.7,
-      "risk_aud": 99,
+      "risk_aud": 98,
       "aud_per_usd": 9,
       "with_trend": true,
       "half": false,
@@ -75,9 +75,9 @@
       "aud_per_usd": 5,
       "with_trend": false,
       "half": true,
-      "knife": true,
+      "knife": false,
       "confirmed": true,
-      "status": "near",
+      "status": "at level, NO TRADE (tight range, wait for a break)",
       "touches": 5,
       "ok": true
     }
