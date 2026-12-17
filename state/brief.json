@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-17T15:00:17.658176+00:00",
-  "price": 3668.415,
+  "time": "2026-12-17T15:04:12.857509+00:00",
+  "price": 3662.22,
   "trend": "down",
   "daily": "down",
   "paper": {
@@ -58,7 +58,7 @@
       "half": true,
       "knife": false,
       "confirmed": false,
-      "status": "waiting",
+      "status": "near",
       "touches": 5,
       "ok": true
     },
@@ -79,7 +79,7 @@
       "half": false,
       "knife": false,
       "confirmed": true,
-      "status": "LIVE NOW",
+      "status": "near",
       "touches": 4,
       "ok": true
     }
