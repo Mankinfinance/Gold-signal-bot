@@ -1,20 +1,16 @@
 {
-  "time": "2026-12-17T07:04:10.724518+00:00",
-  "price": 3683.89,
+  "time": "2026-12-17T08:04:44.792884+00:00",
+  "price": 3671.71,
   "trend": "mixed",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 14.72,
+  "atr": 14.28,
   "momentum": null,
-  "move_2h": 2.14,
+  "move_2h": 3.97,
   "news": null,
   "support": [
-    [
-      3672.7566666666667,
-      3
-    ],
     [
       3651.5879999999997,
       5
@@ -22,9 +18,17 @@
     [
       3641.615,
       1
+    ],
+    [
+      3613.645,
+      2
     ]
   ],
   "resistance": [
+    [
+      3684.978333333333,
+      3
+    ],
     [
       3702.105,
       2
@@ -32,53 +36,49 @@
     [
       3714.77625,
       4
-    ],
-    [
-      3726.695,
-      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3672.76,
-      "entry": 3674.23,
-      "stop": 3663.92,
+      "zone": 3651.59,
+      "entry": 3653.02,
+      "stop": 3643.02,
       "targets": [
-        3702.11,
-        3714.78
+        3684.98,
+        3702.11
       ],
-      "rr": 2.7,
+      "rr": 3.2,
       "oz": 5.7,
-      "risk_aud": 92,
-      "aud_per_usd": 9,
-      "with_trend": false,
-      "half": false,
-      "knife": false,
-      "confirmed": false,
-      "status": "near",
-      "touches": 3,
-      "ok": true
-    },
-    {
-      "side": "SELL",
-      "zone": 3702.11,
-      "entry": 3700.63,
-      "stop": 3710.94,
-      "targets": [
-        3672.76,
-        3651.59
-      ],
-      "rr": 2.7,
-      "oz": 5.7,
-      "risk_aud": 92,
+      "risk_aud": 89,
       "aud_per_usd": 9,
       "with_trend": false,
       "half": false,
       "knife": false,
       "confirmed": false,
       "status": "waiting",
-      "touches": 2,
+      "touches": 5,
+      "ok": true
+    },
+    {
+      "side": "SELL",
+      "zone": 3684.98,
+      "entry": 3683.55,
+      "stop": 3693.55,
+      "targets": [
+        3651.59,
+        3641.61
+      ],
+      "rr": 3.2,
+      "oz": 5.7,
+      "risk_aud": 89,
+      "aud_per_usd": 9,
+      "with_trend": false,
+      "half": false,
+      "knife": false,
+      "confirmed": true,
+      "status": "near",
+      "touches": 3,
       "ok": true
     }
   ],
