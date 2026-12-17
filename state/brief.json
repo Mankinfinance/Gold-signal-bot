@@ -1,86 +1,84 @@
 {
-  "time": "2026-12-17T16:04:15.351458+00:00",
-  "price": 3673.155,
-  "trend": "down",
+  "time": "2026-12-17T17:04:24.451383+00:00",
+  "price": 3689.23,
+  "trend": "mixed",
   "daily": "down",
   "paper": {
-    "open": [
-      "57"
-    ]
+    "open": []
   },
-  "atr": 14.94,
+  "atr": 14.68,
   "momentum": null,
-  "move_2h": -4.03,
+  "move_2h": 12.2,
   "news": null,
   "support": [
-    [
-      3651.5879999999997,
-      5
-    ],
-    [
-      3641.615,
-      1
-    ],
-    [
-      3613.645,
-      2
-    ]
-  ],
-  "resistance": [
     [
       3683.9725,
       2
     ],
     [
-      3701.036666666667,
-      3
+      3672.13875,
+      4
+    ],
+    [
+      3651.5879999999997,
+      5
+    ]
+  ],
+  "resistance": [
+    [
+      3700.5024999999996,
+      4
     ],
     [
       3714.77625,
       4
+    ],
+    [
+      3726.695,
+      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3651.59,
-      "entry": 3653.08,
-      "stop": 3642.62,
+      "zone": 3683.97,
+      "entry": 3685.44,
+      "stop": 3675.16,
       "targets": [
-        3683.97,
-        3701.04
+        3714.78,
+        3726.7
       ],
-      "rr": 3.0,
-      "oz": 3.3,
-      "risk_aud": 54,
-      "aud_per_usd": 5,
+      "rr": 2.9,
+      "oz": 5.85,
+      "risk_aud": 93,
+      "aud_per_usd": 9,
       "with_trend": false,
-      "half": true,
+      "half": false,
       "knife": false,
-      "confirmed": false,
-      "status": "waiting",
-      "touches": 5,
+      "confirmed": true,
+      "status": "near",
+      "touches": 2,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3683.97,
-      "entry": 3682.48,
-      "stop": 3692.94,
+      "zone": 3700.5,
+      "entry": 3699.03,
+      "stop": 3709.31,
       "targets": [
-        3651.59,
-        3641.61
+        3672.14,
+        3651.59
       ],
-      "rr": 3.0,
+      "rr": 2.6,
       "oz": 5.85,
-      "risk_aud": 95,
+      "risk_aud": 93,
       "aud_per_usd": 9,
-      "with_trend": true,
+      "with_trend": false,
       "half": false,
       "knife": false,
       "confirmed": false,
       "status": "near",
-      "touches": 2,
+      "touches": 4,
       "ok": true
     }
   ],

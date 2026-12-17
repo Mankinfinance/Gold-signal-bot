@@ -138,3 +138,4 @@ A 15m rejection candle has closed there. Entry 3,671, stop 3,681, targets 3,652 
 Size 5.85 oz (AU$9 per $1), risk ~AU$94."
 2026-12-17 15:00,AUTO PAPER: SELL opened,"4.6 oz SELL at 3,667.82 (practice account).
 Stop 3,681, target 3,652, both set at the broker."
+2026-12-17 17:04,AUTO PAPER: EXIT SELL loss,"4.6 oz SELL from 3,667.82 closed at 3,680.95. Result -94.82 (stop)."
