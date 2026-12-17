@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-17T18:04:05.936259+00:00",
-  "price": 3711.675,
-  "trend": "mixed",
+  "time": "2026-12-17T19:04:13.197227+00:00",
+  "price": 3706.105,
+  "trend": "up",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 15.86,
+  "atr": 15.91,
   "momentum": "up",
-  "move_2h": 36.2,
+  "move_2h": 28.32,
   "news": null,
   "support": [
     [
@@ -26,7 +26,7 @@
   ],
   "resistance": [
     [
-      3714.2780000000007,
+      3715.6809999999996,
       5
     ],
     [
@@ -42,17 +42,17 @@
     {
       "side": "BUY",
       "zone": 3701.04,
-      "entry": 3702.62,
-      "stop": 3691.52,
+      "entry": 3702.63,
+      "stop": 3691.49,
       "targets": [
         3726.7,
         3740.2
       ],
       "rr": 2.2,
       "oz": 5.7,
-      "risk_aud": 98,
+      "risk_aud": 99,
       "aud_per_usd": 9,
-      "with_trend": false,
+      "with_trend": true,
       "half": false,
       "knife": false,
       "confirmed": true,
@@ -62,22 +62,22 @@
     },
     {
       "side": "SELL",
-      "zone": 3714.28,
-      "entry": 3712.69,
-      "stop": 3723.8,
+      "zone": 3715.68,
+      "entry": 3714.09,
+      "stop": 3725.23,
       "targets": [
         3683.97,
         3672.14
       ],
-      "rr": 2.6,
+      "rr": 2.7,
       "oz": 3.15,
       "risk_aud": 54,
       "aud_per_usd": 5,
       "with_trend": false,
       "half": true,
       "knife": true,
-      "confirmed": false,
-      "status": "at level, NO TRADE (tight range, wait for a break)",
+      "confirmed": true,
+      "status": "near",
       "touches": 5,
       "ok": true
     }
