@@ -85,9 +85,9 @@ def replay(start="2023-03-01", end=None, be=True, pad=1.0, fixed_r=None, keep=No
         blocked, _ = news_risk(t.to_pydatetime())
         if blocked or lost_day == t.astimezone(SYD).date():
             continue
-        ss = setups(price, sup, res, a, st, 0.66, 5591, 2.0, m, mom, blocked)
-        live = [s for s in ss if s["status"] == "LIVE NOW" and s["ok"]]
-        if len(live) != 1:
+        ss = setups(price, sup, res, a, st, 0.66, 5591, 2.0, m, mom, blocked, lt)
+        live = [s for s in ss if s["status"] == "LIVE NOW" and s["ok"] and s["trade"]]
+        if not live:
             continue
         s = live[0]
         sign = 1 if s["side"] == "BUY" else -1

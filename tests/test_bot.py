@@ -347,3 +347,21 @@ def test_paper_trader_follows_the_brief_rules():
     b3.env = "live"
     with pytest.raises(RuntimeError):
         paper.run(b3, [buy], 20, False, send, now)
+
+
+def test_brief_rules_from_the_replay():
+    """Dec 2026 replay: wider stop, sells are watch-only, half size with the daily trend."""
+    from datetime import datetime, timezone
+    from goldbot import brief, paper
+    a, sup, res = 15.0, [(3650.0, 3), (3600.0, 2)], [(3700.0, 3), (3760.0, 1)]
+    buy, sell = brief.setups(3655.0, sup, res, a, "mixed", 0.66, 5591, 2.0, lt="down")
+    assert buy["trade"] and not sell["trade"]
+    assert abs(buy["zone"] - buy["stop"]) == 18.0 and abs(sell["stop"] - sell["zone"]) == 18.0
+    assert not buy["half"] and sell["half"]                       # sell is with the daily trend
+    assert brief.setups(3655.0, sup, res, a, "mixed", 0.66, 5591, 2.0, lt="up")[0]["half"]
+    text = brief.render(datetime(2026, 12, 21, tzinfo=timezone.utc), 3655.0, "mixed", "down", 3700.0,
+                        sup, res, a, [buy, sell], 5591, 2.0)
+    assert "SELL level 3,700: watch only" in text and "Paper test only" in text
+    live_sell = dict(sell, status="LIVE NOW", ok=True)
+    assert paper.run(PaperBroker(), [live_sell], a, False, lambda *x: None,
+                     datetime(2026, 12, 21, 3, 0, tzinfo=timezone.utc))[0] == "no confirmed setup"

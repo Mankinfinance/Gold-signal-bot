@@ -6,7 +6,8 @@ money at risk, whether the brief's setups make money when followed to the
 letter. It refuses to run on a live account.
 
 Rules (the same ones in the brief's footer):
-- only a setup marked LIVE NOW (at the level, 15m rejection candle closed)
+- only a BUY setup marked LIVE NOW (at the level, 15m rejection candle closed);
+  sells are never taken (they lost under every variant of the Dec 2026 replay)
 - one trade at a time, stop and target set at the broker on entry
 - stop moves to entry once the trade is 1R in profit
 - flat before big news, no new trades around it
@@ -78,9 +79,9 @@ def run(broker, setups, a, blocked, send, now=None, state=None):
     if any(float(t.get("realizedPL", 0)) < 0 and t.get("closeTime") and _day(t["closeTime"]) == today
            for t in broker.closed_trades(TAG)):
         return "one loss today, done for the day", state
-    live = [s for s in setups if s["status"] == "LIVE NOW" and s["ok"]]
-    if len(live) != 1:
-        return "no confirmed setup" if not live else "both sides live, standing aside", state
+    live = [s for s in setups if s["status"] == "LIVE NOW" and s["ok"] and s["side"] == "BUY"]
+    if not live:
+        return "no confirmed setup", state
     s = live[0]
     mid = broker.mid("XAU_USD")
     sign = 1 if s["side"] == "BUY" else -1

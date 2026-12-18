@@ -195,15 +195,20 @@ def size(stop_usd, price, audusd, acct_aud, risk_pct, unit=0.15, margin_pct=5.0,
     return round(oz, 2), round(oz * stop_usd / audusd)
 
 
-def setups(price, sup, res, a, st, audusd, acct_aud, risk_pct, m15=None, mom=None, blocked=False):
+def setups(price, sup, res, a, st, audusd, acct_aud, risk_pct, m15=None, mom=None, blocked=False, lt=None):
     """One buy-the-dip and one sell-the-rally idea at the nearest levels.
 
     A setup is only LIVE NOW when price is at the level AND a 15m rejection
     candle has printed there. Touching a level is "at level", not a signal.
     Buying into a fast fall (or selling into a fast rise) is cut to half size.
-    A range narrower than one hourly ATR, or a big news release, blocks LIVE."""
+    A range narrower than one hourly ATR, or a big news release, blocks LIVE.
+
+    Rules from the Dec 2026 replay of 3.8 years of 15 minute data (brief_backtest):
+    the stop is 1.2 ATR (min $12) beyond the level, double the old distance; a
+    trade in the direction of the daily trend is half size (that group did worst);
+    sells lost under every variant, so a SELL is a level to watch, never a trade."""
     out = []
-    pad = max(0.6 * a, 6.0)
+    pad = max(1.2 * a, 12.0)
     tight = bool(sup and res and res[0][0] - sup[0][0] < 1.0 * a)
     for side, lvl, beyond, nxt in (("BUY", sup, -1, res), ("SELL", res, 1, sup)):
         if not lvl:
@@ -220,7 +225,8 @@ def setups(price, sup, res, a, st, audusd, acct_aud, risk_pct, m15=None, mom=Non
         rr = abs(tgts[0] - entry) / risk
         with_trend = (side == "BUY" and st == "up") or (side == "SELL" and st == "down")
         knife = (side == "BUY" and mom == "down") or (side == "SELL" and mom == "up")
-        mult = 1.0 if (with_trend or st == "mixed") and not knife else 0.5
+        with_daily = (side == "BUY" and lt == "up") or (side == "SELL" and lt == "down")
+        mult = 1.0 if (with_trend or st == "mixed") and not knife and not with_daily else 0.5
         oz, risk_aud = size(risk, price, audusd, acct_aud, risk_pct * mult)
         dist = abs(price - zone)
         confirmed = m15 is not None and rejection(m15, zone, side, a)
@@ -244,6 +250,7 @@ def setups(price, sup, res, a, st, audusd, acct_aud, risk_pct, m15=None, mom=Non
                         stop=round(stop, 2), targets=[round(t, 2) for t in tgts],
                         rr=round(rr, 1), oz=oz, risk_aud=risk_aud,
                         aud_per_usd=round(oz / audusd), with_trend=with_trend,
+                        with_daily=with_daily, trade=side == "BUY",
                         half=mult < 1, knife=knife, confirmed=confirmed,
                         status=status, touches=lvl[0][1],
                         ok=rr >= 1.5 and oz > 0))
@@ -267,8 +274,13 @@ def render(now, price, st, lt, de, sup, res, a, ss, acct_aud, risk_pct, mom=None
         lines.append(f"Tight range {f(sup[0][0])} to {f(res[0][0])}: no edge inside it, wait for a break.")
     for s in ss:
         tag = ("against a fast move, half size" if s.get("knife") else
+               "with daily trend, half size" if s.get("with_daily") else
                "with trend" if s["with_trend"] else
                "counter-trend, half size" if s["half"] else "range")
+        if not s.get("trade", True):
+            lines.append(f"- SELL level {f(s['zone'])}: watch only, not traded "
+                         f"(next levels below {' / '.join(f(t) for t in s['targets'])})")
+            continue
         if not s["ok"]:
             lines.append(f"- {s['side']} near {f(s['zone'])}: skip, reward too small (R:R {s['rr']})")
             continue
@@ -279,6 +291,8 @@ def render(now, price, st, lt, de, sup, res, a, ss, acct_aud, risk_pct, mom=None
     lines.append(f"Sizing: {risk_pct}% of AU${acct_aud:,.0f}. * = level tested more than once. "
                  "LIVE NOW means price is at the level and a 15m rejection candle has closed there. "
                  "Stop goes on at entry. One loss ends the day.")
+    lines.append("Paper test only. Replayed over 3.8 years these setups lost money when traded "
+                 "mechanically: treat them as levels to watch, not trade advice.")
     return "\n".join(lines)
 
 
@@ -304,7 +318,7 @@ def main():
     m15c = m15[m15.complete]
     mom, move = momentum(m15c, a)
     blocked, news = news_risk(now, b.get("events", []))
-    ss = setups(price, sup, res, a, st, audusd, acct, risk_pct, m15c, mom, blocked)
+    ss = setups(price, sup, res, a, st, audusd, acct, risk_pct, m15c, mom, blocked, lt)
     MD.write_text(render(now, price, st, lt, de, sup, res, a, ss, acct, risk_pct, mom, move, news))
     print(MD.read_text())
 
@@ -314,7 +328,7 @@ def main():
     alerted = {k: v for k, v in alerted.items() if v > cutoff}
     for s in ss:
         key = f"{s['side']}@{round(s['zone'] / 5) * 5}"
-        if s["status"] == "LIVE NOW" and s["ok"] and key not in alerted:
+        if s["status"] == "LIVE NOW" and s["ok"] and s["trade"] and key not in alerted:
             from .notify import send
             body = (f"Gold {price:,.2f} is at the {s['side'].lower()} zone {s['zone']:,.0f}.\n"
                     f"A 15m rejection candle has closed there. Entry {s['entry']:,.0f}, stop {s['stop']:,.0f}, "
