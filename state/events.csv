@@ -139,3 +139,6 @@ Size 5.85 oz (AU$9 per $1), risk ~AU$94."
 2026-12-17 15:00,AUTO PAPER: SELL opened,"4.6 oz SELL at 3,667.82 (practice account).
 Stop 3,681, target 3,652, both set at the broker."
 2026-12-17 17:04,AUTO PAPER: EXIT SELL loss,"4.6 oz SELL from 3,667.82 closed at 3,680.95. Result -94.82 (stop)."
+2026-12-19 09:19,GOLD BOT weekly research,"Signals OFF: fixed demo strategy: Plus500 alerts off until the demo proves it
+Champion: 1d donchian_breakout
+Backtest, last 2 years (fixed strategy): 7 trades, win 57%, PF 6.97, total 10.36R, max DD 1.03R"
