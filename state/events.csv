@@ -142,3 +142,8 @@ Stop 3,681, target 3,652, both set at the broker."
 2026-12-19 09:19,GOLD BOT weekly research,"Signals OFF: fixed demo strategy: Plus500 alerts off until the demo proves it
 Champion: 1d donchian_breakout
 Backtest, last 2 years (fixed strategy): 7 trades, win 57%, PF 6.97, total 10.36R, max DD 1.03R"
+2026-12-21 15:04,Gold setup: BUY confirmed,"Gold 3,616.66 is at the buy zone 3,613.
+A 15m rejection candle has closed there. Entry 3,615, stop 3,596, targets 3,648 / 3,662.
+Size 1.8 oz (AU$3 per $1), risk ~AU$52."
+2026-12-21 15:04,AUTO PAPER: BUY opened,"1.6 oz BUY at 3,616.97 (practice account).
+Stop 3,596, target 3,648, both set at the broker."
