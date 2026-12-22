@@ -1,18 +1,18 @@
 {
-  "time": "2026-12-22T09:04:08.408461+00:00",
-  "price": 3598.38,
+  "time": "2026-12-22T10:04:06.674889+00:00",
+  "price": 3588.94,
   "trend": "down",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 13.68,
+  "atr": 13.95,
   "momentum": null,
-  "move_2h": 8.34,
+  "move_2h": -8.56,
   "news": null,
   "support": [
     [
-      3588.96,
+      3586.32,
       1
     ],
     [
@@ -26,67 +26,64 @@
   ],
   "resistance": [
     [
+      3600.0,
+      1
+    ],
+    [
       3612.67125,
       4
     ],
     [
       3628.3987500000003,
       4
-    ],
-    [
-      3645.61875,
-      4
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3588.96,
-      "entry": 3590.33,
-      "stop": 3572.54,
+      "zone": 3586.32,
+      "entry": 3587.72,
+      "stop": 3569.58,
       "targets": [
-        3628.4,
-        3645.62
+        3628.4
       ],
-      "rr": 2.1,
+      "rr": 2.2,
       "oz": 1.95,
-      "risk_aud": 53,
+      "risk_aud": 54,
       "aud_per_usd": 3,
       "with_trend": false,
       "with_daily": false,
       "trade": true,
       "half": true,
       "knife": false,
-      "confirmed": true,
-      "status": "near",
+      "confirmed": false,
+      "status": "at level, NO TRADE (tight range, wait for a break)",
       "touches": 1,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3612.67,
-      "entry": 3611.3,
-      "stop": 3629.09,
+      "zone": 3600.0,
+      "entry": 3598.6,
+      "stop": 3616.74,
       "targets": [
         3550.0,
         3500.0
       ],
-      "rr": 3.4,
+      "rr": 2.7,
       "oz": 1.95,
-      "risk_aud": 53,
+      "risk_aud": 54,
       "aud_per_usd": 3,
       "with_trend": true,
       "with_daily": true,
       "trade": false,
       "half": true,
       "knife": false,
-      "confirmed": false,
-      "status": "waiting",
-      "touches": 4,
+      "confirmed": true,
+      "status": "near",
+      "touches": 1,
       "ok": true
     }
   ],
-  "alerted": {
-    "BUY@3615": "2026-12-22T02:04:02.720076+00:00"
-  }
+  "alerted": {}
 }
