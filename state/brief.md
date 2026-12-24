@@ -1,5 +1,5 @@
-**Gold brief Thu 24 Dec 16:04 UTC**
-Price 3,632.14 | short-term trend MIXED | daily trend down (20-day avg 3,693) | typical hourly move $12
+**Gold brief Thu 24 Dec 16:21 UTC**
+Price 3,635.14 | short-term trend MIXED | daily trend down (20-day avg 3,693) | typical hourly move $12
 Resistance: 3,642*, 3,650, 3,662*
 Support: 3,628*, 3,622, 3,613*
 - BUY near (range): entry 3,629, stop 3,613, targets 3,662 (R:R 2.1), 2.4 oz = AU$4/$1, risk ~AU$59
