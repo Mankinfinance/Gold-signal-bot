@@ -1,20 +1,16 @@
 {
-  "time": "2026-12-24T15:04:02.430977+00:00",
-  "price": 3644.2,
-  "trend": "up",
+  "time": "2026-12-24T16:04:06.108051+00:00",
+  "price": 3632.14,
+  "trend": "mixed",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 11.96,
+  "atr": 12.31,
   "momentum": null,
-  "move_2h": 1.91,
+  "move_2h": -9.19,
   "news": null,
   "support": [
-    [
-      3642.2075,
-      2
-    ],
     [
       3628.0275,
       4
@@ -22,9 +18,17 @@
     [
       3621.895,
       1
+    ],
+    [
+      3612.6775000000002,
+      4
     ]
   ],
   "resistance": [
+    [
+      3642.2075,
+      2
+    ],
     [
       3650.0,
       1
@@ -32,44 +36,40 @@
     [
       3662.46,
       4
-    ],
-    [
-      3690.31,
-      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3642.21,
-      "entry": 3643.4,
-      "stop": 3627.85,
+      "zone": 3628.03,
+      "entry": 3629.26,
+      "stop": 3613.26,
       "targets": [
-        3690.31
+        3662.46
       ],
-      "rr": 3.0,
+      "rr": 2.1,
       "oz": 2.4,
-      "risk_aud": 57,
+      "risk_aud": 59,
       "aud_per_usd": 4,
-      "with_trend": true,
+      "with_trend": false,
       "with_daily": false,
       "trade": true,
       "half": false,
       "knife": false,
-      "confirmed": true,
-      "status": "at level, NO TRADE (tight range, wait for a break)",
-      "touches": 2,
+      "confirmed": false,
+      "status": "near",
+      "touches": 4,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3650.0,
-      "entry": 3648.8,
-      "stop": 3664.35,
+      "zone": 3642.21,
+      "entry": 3640.98,
+      "stop": 3656.98,
       "targets": [
-        3621.89
+        3612.68
       ],
-      "rr": 1.7,
+      "rr": 1.8,
       "oz": 1.2,
       "risk_aud": 29,
       "aud_per_usd": 2,
@@ -78,9 +78,9 @@
       "trade": false,
       "half": true,
       "knife": false,
-      "confirmed": false,
+      "confirmed": true,
       "status": "near",
-      "touches": 1,
+      "touches": 2,
       "ok": true
     }
   ],
