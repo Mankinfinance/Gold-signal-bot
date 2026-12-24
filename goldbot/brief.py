@@ -22,7 +22,7 @@ import requests
 
 from . import ROOT, load_config
 from .indicators import atr, ema
-from .oanda import HOSTS
+from .oanda import HOSTS, retryable
 
 STATE = ROOT / "state"
 MD, JS = STATE / "brief.md", STATE / "brief.json"
@@ -30,13 +30,13 @@ MD, JS = STATE / "brief.md", STATE / "brief.json"
 
 # ---------- data ----------
 
-def _candles(tok, env, inst, gran, count, tries=4):
-    for i in range(tries):                            # OANDA practice throws the odd 504
+def _candles(tok, env, inst, gran, count, tries=6):
+    for i in range(tries):              # OANDA practice throws the odd 504 and random 401s
         try:
             r = requests.get(f"{HOSTS[env]}/v3/instruments/{inst}/candles", timeout=30,
                              headers={"Authorization": f"Bearer {tok}"},
                              params={"granularity": gran, "price": "M", "count": count})
-            if r.status_code < 500:
+            if not retryable(r.status_code):
                 break
         except requests.RequestException:
             if i == tries - 1:

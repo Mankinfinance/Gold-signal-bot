@@ -13,6 +13,7 @@ Rules:
 """
 import math
 import os
+import time
 
 import requests
 
@@ -20,6 +21,11 @@ HOSTS = {"practice": "https://api-fxpractice.oanda.com",
          "live": "https://api-fxtrade.oanda.com"}
 INSTRUMENT = "XAU_USD"
 TAG = "goldbot"
+
+
+def retryable(status):
+    """Errors the practice server throws at random, even with a good token."""
+    return status in (401, 429) or status >= 500
 
 
 class Oanda:
@@ -32,8 +38,19 @@ class Oanda:
         self.s.headers.update({"Authorization": f"Bearer {token}",
                                "Content-Type": "application/json"})
 
-    def _req(self, method, path, **kw):
-        r = self.s.request(method, self.base + path, timeout=20, **kw)
+    def _req(self, method, path, tries=5, **kw):
+        if method != "GET":
+            tries = 1                   # never repeat an order, close or stop change
+        for i in range(tries):
+            try:
+                r = self.s.request(method, self.base + path, timeout=20, **kw)
+                if not retryable(r.status_code):
+                    break
+            except requests.RequestException:
+                if i == tries - 1:
+                    raise
+            if i < tries - 1:
+                time.sleep(2 * (i + 1))
         if r.status_code >= 400:
             raise RuntimeError(f"OANDA {method} {path} -> {r.status_code}: {r.text[:300]}")
         return r.json()

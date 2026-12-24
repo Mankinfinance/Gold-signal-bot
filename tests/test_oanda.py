@@ -96,3 +96,54 @@ def test_disabled_without_secrets(monkeypatch):
     monkeypatch.delenv("OANDA_TOKEN", raising=False)
     assert oanda.from_env(CFG) is None
     assert oanda.from_env({"auto_trade": {"enabled": False}}) is None
+
+
+class FlakySession:
+    """Returns the given status codes in turn."""
+    def __init__(self, codes):
+        self.codes, self.calls, self.headers = list(codes), 0, {}
+
+    def request(self, *a, **k):
+        self.calls += 1
+        code = self.codes.pop(0)
+        return type("R", (), {"status_code": code, "text": "x", "json": lambda s: {"account": {"NAV": "1"}}})()
+
+
+def test_reads_retry_random_401(monkeypatch):
+    monkeypatch.setattr(oanda.time, "sleep", noop)
+    s = FlakySession([401, 503, 200])
+    assert oanda.Oanda("t", "a", session=s).summary() == {"NAV": "1"}
+    assert s.calls == 3
+    dead = FlakySession([401] * 9)
+    with pytest.raises(RuntimeError, match="401"):
+        oanda.Oanda("t", "a", session=dead).summary()
+    assert dead.calls == 5
+    bad = FlakySession([404, 200])
+    with pytest.raises(RuntimeError, match="404"):
+        oanda.Oanda("t", "a", session=bad).summary()
+    assert bad.calls == 1
+
+
+@pytest.mark.parametrize("code", [401, 503])
+def test_orders_are_never_repeated(monkeypatch, code):
+    monkeypatch.setattr(oanda.time, "sleep", noop)
+    for act in (lambda b: b.market(1, 10), lambda b: b.close("1"), lambda b: b.set_stop("1", 3600)):
+        s = FlakySession([code, 200])
+        with pytest.raises(RuntimeError):
+            act(oanda.Oanda("t", "a", session=s))
+        assert s.calls == 1
+
+
+def test_candles_retry_random_401(monkeypatch):
+    from goldbot import brief
+    monkeypatch.setattr(brief.time, "sleep", noop)
+    codes = [401, 401, 200]
+
+    class R:
+        def __init__(self): self.status_code = codes.pop(0)
+        def raise_for_status(self): assert self.status_code == 200
+        def json(self):
+            return {"candles": [{"time": "2026-12-24T12:00:00Z", "complete": True,
+                                 "mid": {"o": "1", "h": "2", "l": "1", "c": "2"}}]}
+    monkeypatch.setattr(brief.requests, "get", lambda *a, **k: R())
+    assert brief._candles("t", "practice", "XAU_USD", "M15", 1).close.iloc[-1] == 2
