@@ -1,77 +1,77 @@
 {
-  "time": "2026-12-24T20:04:07.993154+00:00",
-  "price": 3637.035,
-  "trend": "up",
+  "time": "2026-12-28T00:04:16.704295+00:00",
+  "price": 3617.315,
+  "trend": "mixed",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 11.7,
+  "atr": 11.95,
   "momentum": null,
-  "move_2h": 7.5,
+  "move_2h": -10.74,
   "news": null,
   "support": [
     [
-      3628.0275,
-      4
+      3613.4620000000004,
+      5
     ],
     [
-      3621.895,
+      3606.64,
+      2
+    ],
+    [
+      3600.0,
       1
-    ],
-    [
-      3612.6775000000002,
-      4
     ]
   ],
   "resistance": [
     [
-      3642.2075,
+      3622.4049999999997,
       2
     ],
     [
-      3650.0,
-      1
+      3628.558333333333,
+      3
     ],
     [
-      3662.9166666666665,
-      3
+      3642.2075,
+      2
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3628.03,
-      "entry": 3629.2,
-      "stop": 3613.98,
+      "zone": 3613.46,
+      "entry": 3614.66,
+      "stop": 3599.13,
       "targets": [
-        3662.92
+        3642.21
       ],
-      "rr": 2.2,
-      "oz": 2.55,
-      "risk_aud": 60,
+      "rr": 1.8,
+      "oz": 2.4,
+      "risk_aud": 57,
       "aud_per_usd": 4,
-      "with_trend": true,
+      "with_trend": false,
       "with_daily": false,
       "trade": true,
       "half": false,
       "knife": false,
-      "confirmed": true,
+      "confirmed": false,
       "status": "near",
-      "touches": 4,
+      "touches": 5,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3642.21,
-      "entry": 3641.04,
-      "stop": 3656.25,
+      "zone": 3622.4,
+      "entry": 3621.21,
+      "stop": 3636.74,
       "targets": [
-        3612.68
+        3600.0
       ],
-      "rr": 1.9,
+      "rr": 1.4,
       "oz": 1.2,
-      "risk_aud": 28,
+      "risk_aud": 29,
       "aud_per_usd": 2,
       "with_trend": false,
       "with_daily": true,
@@ -81,7 +81,7 @@
       "confirmed": true,
       "status": "near",
       "touches": 2,
-      "ok": true
+      "ok": false
     }
   ],
   "alerted": {}
