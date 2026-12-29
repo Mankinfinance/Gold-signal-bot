@@ -1,5 +1,5 @@
-**Gold brief Tue 29 Dec 03:04 UTC**
-Price 3,610.34 | short-term trend MIXED | daily trend down (20-day avg 3,679) | typical hourly move $12
+**Gold brief Tue 29 Dec 04:04 UTC**
+Price 3,610.22 | short-term trend MIXED | daily trend down (20-day avg 3,679) | typical hourly move $13
 Resistance: 3,613*, 3,622, 3,629*
 Support: 3,607, 3,600, 3,595
 Tight range 3,607 to 3,613: no edge inside it, wait for a break.
