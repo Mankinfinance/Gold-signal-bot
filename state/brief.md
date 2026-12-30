@@ -1,5 +1,5 @@
-**Gold brief Wed 30 Dec 02:04 UTC**
-Price 3,550.78 | short-term trend DOWN | daily trend down (20-day avg 3,666) | typical hourly move $13
+**Gold brief Wed 30 Dec 02:36 UTC**
+Price 3,551.75 | short-term trend DOWN | daily trend down (20-day avg 3,666) | typical hourly move $13
 Resistance: 3,557, 3,568*, 3,583*
 Support: 3,537*, 3,531, 3,500
 - BUY waiting (counter-trend, half size): entry 3,539, stop 3,522, targets 3,568 / 3,583 (R:R 1.8), 1.05 oz = AU$2/$1, risk ~AU$27
