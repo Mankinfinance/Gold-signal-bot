@@ -1,18 +1,20 @@
 {
-  "time": "2026-12-30T05:04:14.281312+00:00",
-  "price": 3558.485,
-  "trend": "down",
+  "time": "2026-12-30T06:04:15.481119+00:00",
+  "price": 3567.505,
+  "trend": "mixed",
   "daily": "down",
   "paper": {
-    "open": [
-      "70"
-    ]
+    "open": []
   },
-  "atr": 12.03,
+  "atr": 12.13,
   "momentum": null,
-  "move_2h": 2.7,
+  "move_2h": 16.44,
   "news": null,
   "support": [
+    [
+      3556.7,
+      1
+    ],
     [
       3550.0,
       1
@@ -20,17 +22,9 @@
     [
       3537.445,
       2
-    ],
-    [
-      3530.705,
-      2
     ]
   ],
   "resistance": [
-    [
-      3567.955,
-      2
-    ],
     [
       3583.25875,
       4
@@ -38,58 +32,61 @@
     [
       3600.0,
       1
+    ],
+    [
+      3606.64,
+      1
     ]
   ],
   "setups": [
     {
       "side": "BUY",
-      "zone": 3550.0,
-      "entry": 3551.2,
-      "stop": 3535.56,
+      "zone": 3556.7,
+      "entry": 3557.91,
+      "stop": 3542.15,
       "targets": [
         3583.26,
         3600.0
       ],
-      "rr": 2.0,
-      "oz": 1.2,
-      "risk_aud": 29,
-      "aud_per_usd": 2,
+      "rr": 1.6,
+      "oz": 2.4,
+      "risk_aud": 58,
+      "aud_per_usd": 4,
       "with_trend": false,
       "with_daily": false,
       "trade": true,
-      "half": true,
+      "half": false,
       "knife": false,
-      "confirmed": true,
+      "confirmed": false,
       "status": "near",
       "touches": 1,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3567.95,
-      "entry": 3566.75,
-      "stop": 3582.4,
+      "zone": 3583.26,
+      "entry": 3582.05,
+      "stop": 3597.81,
       "targets": [
-        3537.45,
-        3530.7
+        3556.7,
+        3550.0
       ],
-      "rr": 1.9,
+      "rr": 1.6,
       "oz": 1.2,
       "risk_aud": 29,
       "aud_per_usd": 2,
-      "with_trend": true,
+      "with_trend": false,
       "with_daily": true,
       "trade": false,
       "half": true,
       "knife": false,
       "confirmed": false,
-      "status": "near",
-      "touches": 2,
+      "status": "waiting",
+      "touches": 4,
       "ok": true
     }
   ],
   "alerted": {
-    "BUY@3535": "2026-12-29T21:04:18.726038+00:00",
     "BUY@3540": "2026-12-30T01:04:02.208269+00:00"
   }
 }
