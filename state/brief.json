@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-30T00:04:07.661902+00:00",
-  "price": 3542.73,
+  "time": "2026-12-30T01:04:02.208269+00:00",
+  "price": 3540.26,
   "trend": "down",
   "daily": "down",
   "paper": {
@@ -8,14 +8,14 @@
       "70"
     ]
   },
-  "atr": 11.71,
+  "atr": 11.7,
   "momentum": null,
-  "move_2h": -0.41,
+  "move_2h": 5.93,
   "news": null,
   "support": [
     [
-      3539.61125,
-      4
+      3538.306666666667,
+      3
     ],
     [
       3500.0,
@@ -28,8 +28,8 @@
   ],
   "resistance": [
     [
-      3550.0,
-      1
+      3550.8125,
+      2
     ],
     [
       3567.955,
@@ -43,14 +43,14 @@
   "setups": [
     {
       "side": "BUY",
-      "zone": 3539.61,
-      "entry": 3540.78,
-      "stop": 3525.56,
+      "zone": 3538.31,
+      "entry": 3539.48,
+      "stop": 3524.27,
       "targets": [
         3567.95,
         3583.26
       ],
-      "rr": 1.8,
+      "rr": 1.9,
       "oz": 1.2,
       "risk_aud": 28,
       "aud_per_usd": 2,
@@ -59,21 +59,21 @@
       "trade": true,
       "half": true,
       "knife": false,
-      "confirmed": false,
-      "status": "at level, NO TRADE (tight range, wait for a break)",
-      "touches": 4,
+      "confirmed": true,
+      "status": "LIVE NOW",
+      "touches": 3,
       "ok": true
     },
     {
       "side": "SELL",
-      "zone": 3550.0,
-      "entry": 3548.83,
-      "stop": 3564.05,
+      "zone": 3550.81,
+      "entry": 3549.64,
+      "stop": 3564.85,
       "targets": [
         3500.0,
         3450.0
       ],
-      "rr": 3.2,
+      "rr": 3.3,
       "oz": 1.2,
       "risk_aud": 28,
       "aud_per_usd": 2,
@@ -84,11 +84,12 @@
       "knife": false,
       "confirmed": false,
       "status": "near",
-      "touches": 1,
+      "touches": 2,
       "ok": true
     }
   ],
   "alerted": {
-    "BUY@3535": "2026-12-29T21:04:18.726038+00:00"
+    "BUY@3535": "2026-12-29T21:04:18.726038+00:00",
+    "BUY@3540": "2026-12-30T01:04:02.208269+00:00"
   }
 }
