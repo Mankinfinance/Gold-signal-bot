@@ -1,8 +1,8 @@
-**Gold brief Wed 30 Dec 01:04 UTC**
-Price 3,540.26 | short-term trend DOWN | daily trend down (20-day avg 3,666) | typical hourly move $12
-Resistance: 3,551*, 3,568*, 3,583*
-Support: 3,538*, 3,500, 3,450
-- BUY LIVE NOW (counter-trend, half size): entry 3,539, stop 3,524, targets 3,568 / 3,583 (R:R 1.9), 1.2 oz = AU$2/$1, risk ~AU$28
-- SELL level 3,551: watch only, not traded (next levels below 3,500 / 3,450)
+**Gold brief Wed 30 Dec 02:04 UTC**
+Price 3,550.78 | short-term trend DOWN | daily trend down (20-day avg 3,666) | typical hourly move $13
+Resistance: 3,557, 3,568*, 3,583*
+Support: 3,537*, 3,531, 3,500
+- BUY waiting (counter-trend, half size): entry 3,539, stop 3,522, targets 3,568 / 3,583 (R:R 1.8), 1.05 oz = AU$2/$1, risk ~AU$27
+- SELL level 3,557: watch only, not traded (next levels below 3,500)
 Sizing: 2.0% of AU$3,000. * = level tested more than once. LIVE NOW means price is at the level and a 15m rejection candle has closed there. Stop goes on at entry. One loss ends the day.
 Paper test only. Replayed over 3.8 years these setups lost money when traded mechanically: treat them as levels to watch, not trade advice.
