@@ -1,20 +1,16 @@
 {
-  "time": "2026-12-31T17:04:06.885568+00:00",
-  "price": 3581.08,
-  "trend": "mixed",
+  "time": "2026-12-31T18:03:54.237845+00:00",
+  "price": 3577.005,
+  "trend": "up",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 16.34,
+  "atr": 16.01,
   "momentum": null,
-  "move_2h": -2.98,
+  "move_2h": 4.24,
   "news": "Heads up: US jobs report at Fri 13:30 UTC. Be flat before it.",
   "support": [
-    [
-      3577.206875,
-      8
-    ],
     [
       3557.7675,
       2
@@ -22,6 +18,10 @@
     [
       3549.1800000000003,
       2
+    ],
+    [
+      3537.445,
+      1
     ]
   ],
   "resistance": [
@@ -41,36 +41,37 @@
   "setups": [
     {
       "side": "BUY",
-      "zone": 3577.21,
-      "entry": 3578.84,
-      "stop": 3557.6,
+      "zone": 3557.77,
+      "entry": 3559.37,
+      "stop": 3538.55,
       "targets": [
-        3606.64
+        3594.11,
+        3600.0
       ],
-      "rr": 1.3,
+      "rr": 1.7,
       "oz": 1.8,
-      "risk_aud": 59,
+      "risk_aud": 58,
       "aud_per_usd": 3,
-      "with_trend": false,
+      "with_trend": true,
       "with_daily": false,
       "trade": true,
       "half": false,
       "knife": false,
-      "confirmed": true,
-      "status": "LIVE NOW",
-      "touches": 8,
-      "ok": false
+      "confirmed": false,
+      "status": "waiting",
+      "touches": 2,
+      "ok": true
     },
     {
       "side": "SELL",
       "zone": 3594.11,
-      "entry": 3592.48,
-      "stop": 3613.71,
+      "entry": 3592.51,
+      "stop": 3613.33,
       "targets": [
         3557.77,
         3549.18
       ],
-      "rr": 1.6,
+      "rr": 1.7,
       "oz": 0.9,
       "risk_aud": 29,
       "aud_per_usd": 1,
@@ -80,7 +81,7 @@
       "half": true,
       "knife": false,
       "confirmed": false,
-      "status": "near",
+      "status": "waiting",
       "touches": 1,
       "ok": true
     }
