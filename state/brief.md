@@ -1,5 +1,5 @@
-**Gold brief Thu 31 Dec 16:03 UTC**
-Price 3,569.03 | short-term trend MIXED | daily trend down (20-day avg 3,653) | typical hourly move $16
+**Gold brief Thu 31 Dec 16:16 UTC**
+Price 3,569.30 | short-term trend MIXED | daily trend down (20-day avg 3,653) | typical hourly move $16
 Resistance: 3,577*, 3,594, 3,600
 Support: 3,558*, 3,549*, 3,537
 Heads up: US jobs report at Fri 13:30 UTC. Be flat before it.

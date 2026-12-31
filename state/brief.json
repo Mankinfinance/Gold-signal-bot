@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-31T16:03:54.439963+00:00",
-  "price": 3569.035,
+  "time": "2026-12-31T16:16:56.732735+00:00",
+  "price": 3569.305,
   "trend": "mixed",
   "daily": "down",
   "paper": {
@@ -8,7 +8,7 @@
   },
   "atr": 16.34,
   "momentum": null,
-  "move_2h": 3.02,
+  "move_2h": -11.15,
   "news": "Heads up: US jobs report at Fri 13:30 UTC. Be flat before it.",
   "support": [
     [
