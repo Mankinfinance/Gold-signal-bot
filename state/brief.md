@@ -1,6 +1,6 @@
-**Gold brief Thu 31 Dec 18:03 UTC**
-Price 3,577.01 | short-term trend UP | daily trend down (20-day avg 3,653) | typical hourly move $16
-Resistance: 3,594, 3,600, 3,607
+**Gold brief Thu 31 Dec 19:04 UTC**
+Price 3,578.88 | short-term trend UP | daily trend down (20-day avg 3,653) | typical hourly move $16
+Resistance: 3,594*, 3,600, 3,607
 Support: 3,558*, 3,549*, 3,537
 Heads up: US jobs report at Fri 13:30 UTC. Be flat before it.
 - BUY waiting (with trend): entry 3,559, stop 3,539, targets 3,594 / 3,600 (R:R 1.7), 1.8 oz = AU$3/$1, risk ~AU$58

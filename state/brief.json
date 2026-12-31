@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-31T18:03:54.237845+00:00",
-  "price": 3577.005,
+  "time": "2026-12-31T19:04:10.814947+00:00",
+  "price": 3578.875,
   "trend": "up",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 16.01,
+  "atr": 15.94,
   "momentum": null,
-  "move_2h": 4.24,
+  "move_2h": -0.02,
   "news": "Heads up: US jobs report at Fri 13:30 UTC. Be flat before it.",
   "support": [
     [
@@ -27,7 +27,7 @@
   "resistance": [
     [
       3594.11,
-      1
+      2
     ],
     [
       3600.0,
@@ -42,8 +42,8 @@
     {
       "side": "BUY",
       "zone": 3557.77,
-      "entry": 3559.37,
-      "stop": 3538.55,
+      "entry": 3559.36,
+      "stop": 3538.64,
       "targets": [
         3594.11,
         3600.0
@@ -65,8 +65,8 @@
     {
       "side": "SELL",
       "zone": 3594.11,
-      "entry": 3592.51,
-      "stop": 3613.33,
+      "entry": 3592.52,
+      "stop": 3613.24,
       "targets": [
         3557.77,
         3549.18
@@ -81,8 +81,8 @@
       "half": true,
       "knife": false,
       "confirmed": false,
-      "status": "waiting",
-      "touches": 1,
+      "status": "near",
+      "touches": 2,
       "ok": true
     }
   ],
