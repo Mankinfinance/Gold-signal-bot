@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-31T07:52:09.762097+00:00",
-  "price": 3561.065,
+  "time": "2026-12-31T08:04:21.397927+00:00",
+  "price": 3560.775,
   "trend": "mixed",
   "daily": "down",
   "paper": {
     "open": []
   },
-  "atr": 15.22,
+  "atr": 15.17,
   "momentum": null,
-  "move_2h": -3.51,
+  "move_2h": -3.89,
   "news": null,
   "support": [
     [
@@ -30,8 +30,8 @@
       3
     ],
     [
-      3582.5190000000002,
-      5
+      3582.025833333333,
+      6
     ],
     [
       3600.0,
@@ -42,8 +42,8 @@
     {
       "side": "BUY",
       "zone": 3557.77,
-      "entry": 3559.29,
-      "stop": 3539.5,
+      "entry": 3559.28,
+      "stop": 3539.57,
       "targets": [
         3600.0
       ],
@@ -56,7 +56,7 @@
       "trade": true,
       "half": false,
       "knife": false,
-      "confirmed": false,
+      "confirmed": true,
       "status": "at level, NO TRADE (tight range, wait for a break)",
       "touches": 2,
       "ok": true
@@ -65,7 +65,7 @@
       "side": "SELL",
       "zone": 3571.25,
       "entry": 3569.73,
-      "stop": 3589.52,
+      "stop": 3589.45,
       "targets": [
         3537.45
       ],
